@@ -284,6 +284,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
       <button class="tab" role="tab" id="tab-interview" aria-controls="interview" aria-selected="false"><span class="n">4</span>Interview &amp; weekly check-in</button>
       <button class="tab" role="tab" id="tab-tasks" aria-controls="tasks" aria-selected="false"><span class="n">5</span>Three proposed tasks</button>
       <button class="tab" role="tab" id="tab-legacy" aria-controls="legacy" aria-selected="false"><span class="n">6</span>Legacy migration plan</button>
+      <button class="tab" role="tab" id="tab-gapflag" aria-controls="gapflag" aria-selected="false"><span class="n">7</span>R0: Daily gap flag</button>
     </div>
   </nav>
 </header>
@@ -294,14 +295,14 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
 <div class="wrap">
 
   <section class="block">
-    <div class="eyebrow">Overview · all six reports on one page</div>
+    <div class="eyebrow">Overview · six reports and the first R0 record on one page</div>
     <div class="answer">
       <div class="eyebrow">The short version</div>
       <div class="verdict">Dara is <em>already running</em>, and <s>none</s> of what she does has been approved by the person accountable for her.</div>
       <p>Across six reports, the same picture keeps coming back. Dara is one tool-using AI employee that answers students, opens handoff tickets, writes Basecamp to-dos and runs daily scans. Ali, the DRI, authorized all of it. Swati Raman, her accountable manager, hasn't yet approved a single capability, autonomy level or duty, and a timer, not a person, closed every approval request on record. Every report ends at the same next step: read what production actually holds, then ask Swati.</p>
     </div>
     <div class="howto">
-      <div><b>What this page is</b>A one-page summary of reports 1–6: what each asks, what it found, and what it leads to.</div>
+      <div><b>What this page is</b>A one-page summary of reports 1–6 and the R0 record on page 7: what each asks, what it found, and what it leads to.</div>
       <div><b>How the six fit together</b>What Dara is (1), what she's made of (2), whose work she takes on (3), how to ask her manager (4), what to test first (5), and how to retire the agents she replaces (6).</div>
       <div><b>How to use it</b><span>Read this page first, then open any report from its card for the detail and the <a class="term" href="#g-citation">file:line citations</a>.</span></div>
     </div>
@@ -398,6 +399,16 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt class="first">Finds</dt><dd class="first">All 8 records are accounted for: 3 merged into Dara, 3 waiting to merge, and 2 retirements planned but not done. No code performs the retirements. A fresh seed would switch three rows back on. Four nightly jobs owned by Curriculum were left out of the plan, and one of them emails Ali with no off switch.</dd>
           <dt>Key numbers</dt><dd>10 of the 13 citations checked hold. A record the migration can't classify is left alone and reported, never retired by default.</dd>
           <dt>Leads to</dt><dd>Six steps, in order: read production, Swati confirms the retirements, settle who owns the nightly jobs, fix the QA scan's row, check ticket routing, and decide the fate of LearningInnovationArchitect.</dd>
+        </dl>
+      </article>
+
+      <article class="el s-page">
+        <div class="el-head"><span class="idx">7</span><h3>R0: Daily gap flag</h3><a class="go" href="#gapflag">Open page 7 →</a></div>
+        <dl>
+          <dt>Asks</dt><dd>Dara already flags a curriculum gap for Swati every morning. Exactly what makes a day produce a flag, and what makes it produce nothing?</dd>
+          <dt class="first">Finds</dt><dd class="first">Two triggers: no blueprints at all, or a school-wide average quality above 0 and below 65. Dara writes at most one task, skips it if the same flag is already open, and never closes it. The code differs from the story in six places, including two on-switches and a worst case that stays silent.</dd>
+          <dt>Key numbers</dt><dd>Runs at 06:10 Chicago time with no LLM call. Starts at R0, ceiling R6. Not human-reserved.</dd>
+          <dt>Leads to</dt><dd>Swati states the rule unprompted, which is the R0 acceptance criterion, and decides on the six differences. It isn't ticked yet.</dd>
         </dl>
       </article>
 
@@ -1472,12 +1483,176 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
 
 </div>
 </div>
+
+<!-- ============================== PAGE 7 ============================== -->
+<div class="page" id="gapflag" role="tabpanel" aria-labelledby="tab-gapflag" hidden>
+<div class="wrap">
+
+  <section class="block">
+    <div class="eyebrow">R0 record · <code>docs/capabilities/daily_curriculum_gap_flagging/R0-RULE-RECORD.md</code> · platform @ <code>a284987</code></div>
+    <div class="answer">
+      <div class="eyebrow">The capability · <code>curriculum.daily_curriculum_gap_flagging</code></div>
+      <div class="verdict">Every morning Dara checks curriculum quality and flags <em>at most one</em> gap to Swati. At R0 the job is to write down <em>exactly</em> when she does, and when she stays silent.</div>
+      <p>This behaviour is already built and running. It used to belong to an older agent called <code>WorkforceCurriculumDirector</code> before it was merged into Dara (page 6). Its purpose is to give Swati one specific, evidence-carrying curriculum gap a day as a task in her queue, so she isn't discovering a weak week after students have already sat through it. <b>The requirement is still a draft.</b> Swati hasn't confirmed it.</p>
+    </div>
+    <div class="howto">
+      <div><b>What this page asks</b>What makes a day produce a flag, what makes it produce nothing, and who closes the task?</div>
+      <div><b>Why it matters to you</b><span>The R0 acceptance criterion is that Swati can state this rule unprompted. Until she can, the capability can't move up the <a class="term" href="#g-ladder">ladder</a>.</span></div>
+      <div><b>How to read it</b><span>Start with the rule table, then the path from timer to task, then the six places where the code and the story disagree.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">From the code, not the story</span>The capability in numbers</h2>
+    <div class="figs six">
+      <div class="fig"><div class="fig-num">06:10</div><div class="fig-label">every day, Chicago time</div><p>Started by an internal timer. No screen or web request can trigger it. <span class="cite">aiOpsScheduler.ts:367</span></p></div>
+      <div class="fig"><div class="fig-num">2</div><div class="fig-label">thresholds</div><p>0 blueprints, or a school-wide average quality above 0 and below 65. <span class="cite">directors.ts:52-53</span></p></div>
+      <div class="fig known"><div class="fig-num">1</div><div class="fig-label">flag a day, at most</div><p>Only the top recommendation. It never writes several at once. <span class="cite">directorActions.ts:44</span></p></div>
+      <div class="fig known"><div class="fig-num">0</div><div class="fig-label">LLM calls</div><p>A fixed rule, the same answer every time for the same data, costing $0.</p></div>
+      <div class="fig unknown"><div class="fig-num">2</div><div class="fig-label">on-switches, not 1</div><p>Dara's row and the old director's row both have to be on. <span class="cite">cronInstrumentation.ts:46 · workforceAgentRuntime.ts:69</span></p></div>
+      <div class="fig"><div class="fig-num">R0<small>→R6</small></div><div class="fig-label">start and ceiling</div><p>Not <a class="term" href="#g-reserved">human-reserved</a>: it writes to an internal queue, not to students.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">What the capability record says it is</span>What it does, for whom, with what</h2>
+    <article class="el s-page">
+      <dl>
+        <dt>Outcome</dt><dd>Swati gets one specific, evidence-carrying curriculum-quality gap per day as an actionable internal task.</dd>
+        <dt>Users</dt><dd>Swati Raman (accountable manager), curriculum staff, and Ali Muwwakkil (DRI).</dd>
+        <dt>Inputs</dt><dd><ul><li>A school-wide signal snapshot (<code>gatherSignals()</code>)</li><li>The blueprint count and average <code>quality_score</code> from <code>curriculum_blueprints</code></li><li>The open task list, to check for duplicates</li></ul></dd>
+        <dt class="first">Output</dt><dd class="first"><span>One <code>workforce_tasks</code> row, plus a mirrored ticket under Dara's identity. On a day with no signal, <b>no row at all</b>, with the reason <code>no_signal_today</code>.</span></dd>
+        <dt>Tools</dt><dd><span><code>read_curriculum_blueprints</code> · <code>create_workforce_task</code> · <code>create_internal_ticket</code> · <code>emit_structured_log</code>. None is one of the eight default-denied capabilities.</span></dd>
+        <dt>Where it shows</dt><dd><span><code>/admin/workforce</code>, in the "program" section. <span class="cite">mgmtSectionGate.ts:101 (the story cites :71, which has moved)</span></span></dd>
+        <dt>Source code</dt><dd><span class="cite">services/ops/directors.ts · ops/schoolSignals.ts · workforce/directorActions.ts · workforce/workforceAgentRuntime.ts</span></dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">The rule, exactly · checked in this order</span>What makes a day produce a flag</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Check</th><th>Threshold</th><th>Flag written</th><th>Dedup key</th></tr></thead>
+        <tbody>
+          <tr><td>1. Blueprint count</td><td><code>= 0</code></td><td>"Compose the first curriculum blueprint"</td><td><code>curriculum.first</code></td></tr>
+          <tr><td>2. Average quality, only if check 1 didn't fire</td><td><code>&gt; 0</code> and <code>&lt; 65</code></td><td>"Improve low-quality curriculum"</td><td><code>curriculum.improve</code></td></tr>
+          <tr><td>Neither</td><td></td><td class="none">nothing: <code>no_signal_today</code></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><b>How the average is computed:</b> every row in <code>curriculum_blueprints</code> counts, drafts and published alike, across every programme and cohort. The average is rounded to one decimal before it's compared, and a blueprint that has never been scored counts as 0, because <code>quality_score</code> defaults to 0. Both flags are medium severity. <span class="cite">schoolSignals.ts:86, :105 · CurriculumBlueprint.ts:133</span></p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Silence is a valid outcome, never a manufactured finding</span>What makes a day produce nothing</h2>
+    <div class="checks">
+      <div class="check"><h4>Quality is 65.0 or higher</h4><span class="chip known">no gap</span><p>The rule doesn't fire. An average of 64.95–64.99 rounds to 65.0 first, so it doesn't fire either.</p></div>
+      <div class="check"><h4>The average is exactly 0</h4><span class="chip notmet">silent worst case</span><p>If every blueprint scores 0, or none has been scored, the <code>&gt; 0</code> guard stops the flag. The worst possible state produces no flag at all. <span class="cite">directors.ts:53</span></p></div>
+      <div class="check"><h4>The same flag is already open</h4><span class="chip open">dedup</span><p>The run ends with <code>already_flagged</code>, so re-running it changes nothing. <span class="cite">workforceAgentRuntime.ts:155-158</span></p></div>
+      <div class="check"><h4>A switch is off</h4><span class="chip unknown">gated</span><p>Dara or the old director row is switched off or paused, or the kill switch or safe mode is on. The run stops before the rule is checked.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Each step must pass before the next runs</span>From timer to task</h2>
+    <div class="flow">
+      <div class="step"><h4>1 · Timer</h4><div><span>Fires at <code>10 6 * * *</code>, registered under the name <code>Dara</code>. If the governance schedule row for Dara is off, it's never scheduled.</span><span class="cite">aiOpsScheduler.ts:367, :559, :749-756</span></div></div>
+      <div class="step warn"><h4>2 · Outer switch</h4><div><span><b>Dara's own row</b> must be on and not paused. Otherwise the run is skipped with a warning log.</span><span class="cite">cronInstrumentation.ts:46-52</span></div></div>
+      <div class="step"><h4>3 · The rule</h4><div><span>Gather the signals, apply the rule, and take only the top recommendation. If there's none, stop with <code>no_signal_today</code>.</span><span class="cite">directorActions.ts:42-45</span></div></div>
+      <div class="step warn"><h4>4 · Inner switch</h4><div><span>The <b><code>WorkforceCurriculumDirector</code> row</b> must exist and be on, and the kill switch and safe mode must both be off.</span><span class="cite">workforceAgentRuntime.ts:66-73</span></div></div>
+      <div class="step"><h4>5 · Duplicate check</h4><div><span>If an open task with the same key exists, stop with <code>already_flagged</code>.</span><span class="cite">workforceAgentRuntime.ts:155-158</span></div></div>
+      <div class="step"><h4>6 · Allow-list</h4><div><span>Only the table <code>workforce_tasks</code> and the operation <code>flag_curriculum</code> are permitted.</span><span class="cite">agentPermissionService.ts:91</span></div></div>
+      <div class="step"><h4>7 · Write one task</h4><div><span><code>employee_slug: 'curriculum'</code>, <code>status: 'assigned'</code>, <code>priority: 'medium'</code>, <code>approver: 'chief_of_staff'</code>, and the dedup key. The description is the rule's reason plus its evidence, for example "avg quality 58.3".</span><span class="cite">directorActions.ts:55-63</span></div></div>
+      <div class="step"><h4>8 · Log &amp; mirror</h4><div><span>An activity log, an event, and a ticket mirrored under Dara's identity. If the ticket mirror fails, it's logged and swallowed, and the task still stands.</span><span class="cite">workforceAgentRuntime.ts:170-195</span></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Dara opens the task · a person moves it</span>The dedup key, and who closes</h2>
+    <ol class="reasons">
+      <li><div><b>Only two keys exist.</b><p>The key is <code>source_rec_key</code>: <code>curriculum.first</code> or <code>curriculum.improve</code>. A task counts as open while its status is <code>assigned</code>, <code>planning</code>, <code>working</code> or <code>needs_approval</code>, so there's at most one open flag of each kind. <span class="cite">directorActions.ts:22-27</span></p></div></li>
+      <li><div><b>Dara only ever writes "assigned".</b><p>No code in the platform's services was found that changes a workforce task's status afterwards. Moving or closing the task is a person's job. <span class="cite">directorActions.ts:59</span></p></div></li>
+      <li><div><b>A closed flag comes back if nothing changed.</b><p>If a person closes the task without fixing the curriculum, the next morning writes a new one. Status is free text, so even a mistyped status counts as closed. <span class="cite">WorkforceTask.ts:26</span></p></div></li>
+      <li><div><b>Nobody measures whether Swati acts on it.</b><p>No field records when a task was acted on, so the charter's KPI is <b>UNMEASURED</b>. <span class="cite">ROLE_CHARTER_v1.md:40</span></p></div></li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Promotion is evidence-based and one rung at a time</span>Autonomy: where it starts and how far it can go</h2>
+    <div class="callout">
+      <h3>R0 now. Ceiling R6. R7 withheld.</h3>
+      <div class="vs">
+        <div><b>R0 behaviour</b><span>Record the rule, its two thresholds, the dedup key, and that only a person closes the task. That's this page and the R0 record.</span></div>
+        <div><b>Why R6 is the ceiling</b><span>It writes an internal queue item that a person must act on, not a learner-facing change. It already writes in production, so the honest next step is a supervised pilot with a named approver, not automation.</span></div>
+        <div><b>Why not R7</b><span>No action class has been explicitly authorized on this ladder.</span></div>
+      </div>
+      <p class="small">It's <b>not</b> human-reserved, but promotion still needs evidence: a named passing test, a measured figure with its query, or a file:line. A story marked complete, time passing or a mocked test doesn't count.</p>
+    </div>
+    <div class="checks">
+      <div class="check"><h4>No approved autonomy exists for any capability</h4><span class="chip notmet">blocker</span><p><code>effectiveAuthority()</code> returns no authority, with the reason <code>no_approved_autonomy</code>. <span class="cite">autonomyLadder.ts:141-144</span></p></div>
+      <div class="check"><h4>Swati hasn't confirmed any requirement</h4><span class="chip notmet">blocker</span><p>Every row in the capability matrix is still draft, this one included.</p></div>
+      <div class="check"><h4>Three timers share one counter</h4><span class="chip unknown">blind spot</span><p>Dara's three morning jobs (06:10, 06:15, 06:30) all record runs and errors on the single <code>Dara</code> row, so a silent failure of this one can't be told apart from the other two succeeding. <span class="cite">SUPERVISOR_HEALTH_AUDIT_2026-10-06.md:181-205</span></p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">For Swati and Ali to settle · nothing was changed</span>Where the code and the story disagree</h2>
+    <div class="checks">
+      <div class="check"><h4>D1 · Two on-switches, not one</h4><span class="chip unknown">differs</span><p>The story says switching Dara off makes the write a no-op "via <code>isDaraEnabled</code>". Switching her off does stop it, but through the outer cron wrapper; <code>isDaraEnabled</code> isn't used on this path. The inner gate also checks the old <code>WorkforceCurriculumDirector</code> row, and both must be on. <span class="cite">cronInstrumentation.ts:46-52 · directorActions.ts:71</span></p></div>
+      <div class="check"><h4>D2 · A code comment is out of date</h4><span class="chip unknown">stale</span><p>The scheduler says the director passes <code>'Dara'</code> to the inner gate. It actually passes <code>'WorkforceCurriculumDirector'</code>, which is what the coverage contract asks for: the behaviour keeps its own row and kill switch. <span class="cite">aiOpsScheduler.ts:124-125 · COVERAGE_CONTRACT.md:11</span></p></div>
+      <div class="check"><h4>D3 · The quality score isn't stored as text</h4><span class="chip unknown">differs</span><p>The story calls it an "unconstrained STRING-backed score". It's an <code>INTEGER</code>, not null, defaulting to 0. The other half of that exception holds: <code>program_id</code> and <code>cohort_id</code> have no foreign key. <span class="cite">CurriculumBlueprint.ts:104-105, :133</span></p></div>
+      <div class="check"><h4>D4 · It isn't "one specific gap"</h4><span class="chip notmet">overstated</span><p>The story says "one specific gap" and the charter says "a course area". The rule uses one school-wide average, and the task never names a week, blueprint or programme. <span class="cite">directors.ts:53 · ROLE_CHARTER_v1.md:25</span></p></div>
+      <div class="check"><h4>D5 · Unscored blueprints distort the average</h4><span class="chip notmet">not in any document</span><p>They count as 0. That can raise a flag when the scored blueprints are fine, and it hides the worst case, where an average of exactly 0 gives no flag.</p></div>
+      <div class="check"><h4>D6 · Run counts are pooled</h4><span class="chip known">confirmed</span><p>The story's blocker holds: one row counts all three of Dara's morning jobs. <span class="cite">SUPERVISOR_HEALTH_AUDIT_2026-10-06.md:181-205</span></p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Only Swati can meet it · not ticked</span>The R0 acceptance criterion</h2>
+    <div class="answer">
+      <div class="verdict">"Swati can state, <em>unprompted</em>, what makes a day produce a flag and what makes it produce nothing."</div>
+      <p>A complete answer covers four things:</p>
+      <ul class="plain">
+        <li>the two triggers: 0 blueprints, or an average above 0 and below 65</li>
+        <li>the silent cases: 65 or higher, an average of exactly 0, a flag already open, or a switch off</li>
+        <li>that the average is school-wide, and unscored blueprints count as 0</li>
+        <li>that only a person closes the task, and a closed task comes back the next day if nothing changed</li>
+      </ul>
+      <p class="small">It's left <code>passed: false</code> in <code>.colaberry/progress.json</code>. Later steps for this capability are separate stories: L1 doing it by hand with a run log, L2 doing it in the app, L3 a tool request, and L4 the agent doing it while a person watches.</p>
+    </div>
+  </section>
+
+  <section class="callout safe">
+    <h3>What this page does not do</h3>
+    <p>It records how the code behaves. No switch was changed, no task was written, no timer was run, and nothing was sent. The capability stays <code>draft</code> at R0.</p>
+  </section>
+
+  <section class="block">
+    <details>
+      <summary>Sources for the daily gap flag</summary>
+      <div>
+        <p class="small">Platform: <code>ColaberryEnterprise_AI_LeadershipAccelerator</code> @ <code>a284987</code>. All 28 citations in the record were checked line by line. The full record is <code>docs/capabilities/daily_curriculum_gap_flagging/R0-RULE-RECORD.md</code>, and the evidence for Swati is <code>docs/evidence/daily_curriculum_gap_flagging/README.md</code>.</p>
+        <ul class="src">
+          <li>services/ops/directors.ts:52-53 · ops/schoolSignals.ts:34-35, 86, 105</li>
+          <li>services/workforce/directorActions.ts:22-27, 41-68, 71 · workforce/workforceAgentRuntime.ts:66-73, 141-198</li>
+          <li>services/aiOpsScheduler.ts:115-128, 367, 559, 749-756 · services/cronInstrumentation.ts:19-52</li>
+          <li>services/agentPermissionService.ts:91 · services/agentRegistrySeed.ts:2250-2259 · services/curriculum/repointLegacyBehaviors.ts:31-36</li>
+          <li>models/CurriculumBlueprint.ts:104-105, 133 · models/WorkforceTask.ts:26</li>
+          <li>docs/…/employees/curriculum/ROLE_CHARTER_v1.md:25, 40 · COVERAGE_CONTRACT.md:11 · SUPERVISOR_HEALTH_AUDIT_2026-10-06.md:181-205</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+</div>
+</div>
 </main>
 
 <script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy') };
+  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy'), gapflag: document.getElementById('gapflag') };
 
   function pageFor(id) {
     if (pages[id]) return id;
@@ -1489,6 +1664,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     if (pages.interview.contains(el)) return 'interview';
     if (pages.tasks.contains(el)) return 'tasks';
     if (pages.legacy.contains(el)) return 'legacy';
+    if (pages.gapflag.contains(el)) return 'gapflag';
     return null;
   }
 
