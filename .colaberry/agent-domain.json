@@ -2365,18 +2365,71 @@
   },
   "candidates": {
     "known": true,
-    "reason": "No candidates have been put on the list yet for curriculum. An empty list means nobody has proposed anything, not that nothing qualifies.",
+    "reason": "4 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "curriculum"
     ],
     "summary": {
-      "candidates": 0,
-      "yours_to_move": 0,
+      "candidates": 4,
+      "yours_to_move": 4,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
     },
-    "candidates": []
+    "candidates": [
+      {
+        "id": "92899c1d-37f6-4eb5-aa2c-1c7ab1138a5b",
+        "domain_key": "curriculum",
+        "title": "Curriculum video-link health monitoring",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Curriculum video-link health monitoring\" past the front door and record what the app already does about it, in artifacts/capability/curriculum-video-link-health-monitoring/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/curriculum-video-link-health-monitoring/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "9d0f742d-1a15-4268-8fae-5fc62e807b99",
+        "domain_key": "curriculum",
+        "title": "Daily cohort certification-readiness risk flag",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Daily cohort certification-readiness risk flag\" past the front door and record what the app already does about it, in artifacts/capability/daily-cohort-certification-readiness-risk-flag/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/daily-cohort-certification-readiness-risk-flag/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "6b97ad7e-191c-49be-a18b-38b2791c3011",
+        "domain_key": "curriculum",
+        "title": "Read-only curriculum integrity scan of the module and lesson tree",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Read-only curriculum integrity scan of the module and lesson tree\" past the front door and record what the app already does about it, in artifacts/capability/read-only-curriculum-integrity-scan-of-the-module-and-lesson/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/read-only-curriculum-integrity-scan-of-the-module-and-lesson/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "daaeb569-3338-47bd-87cc-67011e6e9990",
+        "domain_key": "curriculum",
+        "title": "Student direct-message support on curriculum content and certification requirements",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Student direct-message support on curriculum content and certification requirements\" past the front door and record what the app already does about it, in artifacts/capability/student-direct-message-support-on-curriculum-content-and-cer/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/student-direct-message-support-on-curriculum-content-and-cer/00-chosen.md",
+        "proven_by_hand_at": null
+      }
+    ]
   },
   "owed_by_product": {
     "known": true,
