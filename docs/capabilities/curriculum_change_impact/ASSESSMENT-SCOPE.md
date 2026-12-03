@@ -1,10 +1,11 @@
 # Impact assessment before a curriculum change reaches a cohort already mid-programme
 
 **Capability:** `curriculum.curriculum_change_impact_on_live_cohorts` · **Agent:** Dara (curriculum) · **Accountable human:** Swati Raman
+**Programme:** Forward Deployed AI Engineer Accelerator (renamed on 2026-11-17 from "AI Systems Architect Accelerator")
 **Status:** scoping only. The requirement is `draft` and nothing here is built. **Ceiling:** `autonomy:R5`. **Today:** `autonomy:R0`.
-**Written:** 2026-11-20, from the platform at commit `a284987c`.
+**Written:** 2026-11-20, from the platform at commit `a284987c`. **Updated:** 2026-12-03, with Swati's and Ali's replies (section 5). The new findings were checked at the latest platform commit, `33fe450d`, and are marked "@33fe450d".
 
-Every platform path below is relative to `ColaberryEnterprise_AI_LeadershipAccelerator/backend/src/`. Every line number was checked against that commit. The capability record is `services/agentDomain/capabilities/curriculum.json`.
+Every platform path below is relative to `ColaberryEnterprise_AI_LeadershipAccelerator/backend/src/`. Line numbers without a commit mark are for `a284987c`. The capability record is `services/agentDomain/capabilities/curriculum.json`.
 
 ---
 
@@ -24,6 +25,8 @@ Every platform path below is relative to `ColaberryEnterprise_AI_LeadershipAccel
 
 **Autonomy.** The ceiling is R5, and the record gives the reason: the assessment only reads, but it gates a change that reaches learners mid-programme, so a human decides. At R5, Dara produces the assessment in shadow mode beside a human reviewer's own judgment, and applies nothing. R0 is the ungraded default that every capability starts at; it is not a judgment of this one. The capability is `human_decision: true` at every level: no amount of evidence turns "proceed" into Dara's call.
 
+**Who decides.** Swati, as the accountable human. Ali confirmed on 2026-12-03 that he is not in the approval path. He can see each change, and where Swati is unsure about one, she asks him *before* approving it, not after.
+
 ---
 
 ## 1. What the assessment must answer
@@ -32,15 +35,25 @@ A reader holding the assessment should be able to decide whether a change is saf
 
 | # | Question | Where it comes from |
 |---|---|---|
-| Q1 | **What exactly is changing?** Is it a week blueprint revision, a curriculum type edit, an assessment or weight change, or a re-publish? Which weeks, cards and lessons does it touch? | workflow step 1; inputs |
-| Q2 | **Which cohorts are mid-programme now?** Started, not finished, inside this programme. | workflow step 2 |
+| Q1 | **What exactly is changing?** Is it an edit to a week's content, a re-publish, an assessment or weight change, or a change to how a card type works? Which weeks, cards and lessons does it touch? | workflow step 1; inputs |
+| Q2 | **Which cohorts are mid-programme now?** See the agreed definition and its open point in section 5. | workflow step 2 |
 | Q3 | **Inside those cohorts, who has reached the changed span?** For each student: not yet reached, in progress, or completed. Give a count for each group. | workflow step 2; outputs; R2 behaviour ("every affected group is named with a count") |
-| Q4 | **Does the change rename or remove a type slug, card or lesson that existing progress rows point to?** If it does, whose progress would be orphaned? | exception 1 (slug is an immutable foreign key) |
+| Q4 | **Does the change remove a card, lesson or type that existing progress rows point to?** If it does, whose progress would be orphaned? A slug rename belongs here only as something that **must never happen**, and the platform already prevents it (section 5). | exception 1 (slug is an immutable foreign key) |
 | Q5 | **Does the change move gating?** Who would become newly locked, newly unlocked, or stuck behind a prerequisite that no longer exists? | workflow step 3; outputs |
 | Q6 | **Does it change an assessment, question set or weight?** Whose readiness figure would move, from what to what, and have they already seen the old one? | exception 3 |
 | Q7 | **If it is a re-publish, would both versions be visible?** To whom, and until which named person prunes the old cards? | exception 2 |
 | Q8 | **Which answers above are "unknown", and why?** "Unknown" is never reported as "no impact". | exception 5; R2 behaviour |
-| Q9 | **Who decides, and what do they need in order to say yes or no?** | exception 4; workflow step 5 |
+| Q9 | **Who decides, and what do they need in order to say yes or no?** Swati decides (section 0). | exception 4; workflow step 5 |
+
+### The order the work is built in
+
+Agreed with Swati, 2026-12-03. The first version covers only phase 1.
+
+| Phase | Kind of change | Example | Why this order |
+|---|---|---|---|
+| **1** | **Edits to a week's content, and re-publishing a week after it is edited** | Changing the labs in Week 5 | The most common changes, and the platform can tell which students are affected |
+| 2 | Changes to tests and how much they count | A quiz that now counts more toward the readiness score | Readiness history exists and can be compared before and after (Q6) |
+| 3 | Changes to how a card type works | The default points or time for every lab card | The platform can't tell which students use a type (G1), so for now the report could only say "unknown" |
 
 ---
 
@@ -55,19 +68,22 @@ Two curriculum structures run side by side, and the assessment has to check both
 - **Timeline (the newer weekly cards).** `curriculum_blueprints` publishes cards into `timeline_cards` (it keeps the IDs in `published_card_ids`). Each card has rows in `timeline_card_progress`, which point to `enrollments`, and each enrollment points to `cohorts`.
 - **Module and lesson tree (the older one).** `program_blueprints` holds `curriculum_modules`, which hold `curriculum_lessons`. Each lesson has rows in `lesson_instances`, which point to `enrollments`, and then to `cohorts`.
 
+**Every enrolled student sees the same Timeline.** I found this on 2026-12-03, @33fe450d. Timeline cards are global: `cohort_id` is empty, and "every enrolled student sees the same timeline". The feed loads the same global cards for every enrollment. The only filter is that free-preview students see Week 0 alone (`services/timeline/timelineService.ts:158-173, :214-217`). So a published card reaches **every enrolled, paid student in every cohort**, and cohort is never a filter on what they see.
+
 ### Question by question
 
 | Q | Table / file | Field(s) | Location | Link |
 |---|---|---|---|---|
 | Q1 | `curriculum_blueprints` | `week`, `cohort_id`, `status`, `published_card_ids` | `models/CurriculumBlueprint.ts:105-106, :136-137` | Joinable |
 | Q1 | `blueprint_snapshots` and the versioning service | `snapshot_data`, `version_number`, `change_summary`; `diffSnapshots()` | `models/BlueprintSnapshot.ts:19-28`; `services/curriculumVersioningService.ts:93` | Joinable for the module/lesson tree only (see gap G2) |
-| Q1 | `curriculum_type_definitions` | `slug` (unique) | `models/CurriculumTypeDefinition.ts:171-174, :307` | Joinable |
-| Q1 | 13 week blueprints of the canonical programme | `CANONICAL_PROGRAM_ID` | `data/weekBlueprints.ts:26-27` | Code constant |
+| Q1 | `curriculum_type_definitions` | `slug` (unique, cannot be edited; see section 5), `label` (the display name, editable) | `models/CurriculumTypeDefinition.ts:171-174, :307`; `services/components/componentService.ts:18-30` @33fe450d | Joinable |
+| Q1 | The 13 week blueprints of the programme: Week 0 plus the 12 course weeks | `CANONICAL_PROGRAM_ID` | `data/weekBlueprints.ts:26-27` | Code constant |
 | Q2 | `cohorts` | `start_date`, `status` (`open` / `closed` / `completed`), `curriculum_version`, `program_id` | `models/Cohort.ts:57, :83, :93, :103` | Joinable |
 | Q2 | `enrollments` | `cohort_id`, `status` (`active` / `completed` / `withdrawn` / `suspended`) | `models/Enrollment.ts:158, :217, :331` | Joinable |
 | Q3 | `timeline_card_progress` | `card_id`, `enrollment_id`, `status`, `started_at`, `completed_at` | `models/TimelineCardProgress.ts:51-68, :74` | Joinable |
 | Q3 | `lesson_instances` | `lesson_id`, `enrollment_id`, `status` (`locked` / `available` / `in_progress` / `completed`) | `models/LessonInstance.ts:44-57, :98` | Joinable |
-| Q3 | `timeline_cards` | `week`, `visibility`, `release_date`, `cohort_id`, `program_id` | `models/TimelineCard.ts:150, :154-155, :172-173` | Joinable |
+| Q3 | `timeline_cards` | `week`, `visibility`, `release_date`, `cohort_id` (always empty today), `program_id` | `models/TimelineCard.ts:150, :154-155, :172-173` | Joinable |
+| Q3 | Who sees a card | The feed: global cards for every enrollment, with Week 0 only for the free tier | `services/timeline/timelineService.ts:168-173, :214-217` @33fe450d | Code behaviour |
 | Q4 | `timeline_cards.type` → `curriculum_type_definitions.slug` | `type` | `models/TimelineCard.ts:32` (comment: "FK-by-convention") | **By convention** (see gap G1) |
 | Q4 | Curriculum modules and lessons | `curriculum_modules` → cohort and programme; `curriculum_lessons` → module | `models/CurriculumModule.ts:59, :64`; `models/CurriculumLesson.ts:66` | Joinable |
 | Q5 | Card's own gating rules | `unlock_rules` | `models/TimelineCard.ts:156` | Joinable |
@@ -80,7 +96,7 @@ Two curriculum structures run side by side, and the assessment has to check both
 | Q7 | The re-publish rule | A forced re-publish creates a new set of cards and leaves the old ones in place "for the author to prune" | `services/composer/publishService.ts:36-41` | Code behaviour |
 | Q7 | Which cards a blueprint has published | `published_card_ids`, which accumulates on every re-publish | `services/composer/publishService.ts:84`; `models/CurriculumBlueprint.ts:137` | Joinable |
 | Q8 | Section 3 below | | | |
-| Q9 | The capability record | `accountable_human`, `human_decision: true`, `permissions_by_environment.production` ("decide whether to proceed; this is the human's decision") | `services/agentDomain/capabilities/curriculum.json` | Recorded |
+| Q9 | The capability record, and Ali's confirmation | `accountable_human`, `human_decision: true`, `permissions_by_environment.production` ("decide whether to proceed; this is the human's decision") | `services/agentDomain/capabilities/curriculum.json`; Ali, 2026-12-03 | Recorded |
 
 **Tools this needs.** The record lists `read_learner_progress`, `read_timeline_cards`, `read_curriculum_blueprints`, `read_cert_sessions` and `emit_structured_log`. All five only read or log.
 
@@ -88,20 +104,22 @@ Two curriculum structures run side by side, and the assessment has to check both
 
 ## 3. What I cannot see
 
-An assessment that quietly leaves a factor out is worse than one that says the factor is unavailable. These are the gaps known today. The capability record already names G1, G2 and G9; the rest I found while reading.
+An assessment that quietly leaves a factor out is worse than one that says the factor is unavailable. These are the gaps known today. The capability record already names G1, G2 and G9; the rest I found while reading. G5 and G10 are now resolved, and G11 and G12 are new.
 
 | # | Gap | Effect on the assessment | Evidence |
 |---|---|---|---|
-| G1 | **No enforced link from a curriculum type slug to the students using it.** `timeline_cards.type` holds the slug as a plain string, not a foreign key. | For a type edit or a rename (Q4), the affected-student list is "unknown", not "empty". The record says this itself. | `models/TimelineCard.ts:32`; record `blocked_by[5]` |
+| G1 | **No enforced link from a curriculum type slug to the students using it.** `timeline_cards.type` holds the slug as a plain string, not a foreign key. | For a change to how a card type works (phase 3), the affected-student list is "unknown", not "empty". This is why phase 3 comes last. A slug *rename* can't happen at all (section 5), so this gap doesn't put progress at risk. | `models/TimelineCard.ts:32`; record `blocked_by[5]` |
 | G2 | **The version diff can't be reached.** `GET /curriculum/versions/diff` is registered after `GET /curriculum/versions/:blueprintId`, so the second route catches the request first. The diff also covers only the module/lesson tree, not Timeline cards. | Q1 has to be answered by comparing the proposed change by hand. There's no working diff to cite. | `routes/admin/previewRoutes.ts:20, :75`; `services/curriculumVersioningService.ts:130-152` |
-| G3 | **No record says which week a cohort is in.** A cohort has a start date and an `open` / `closed` / `completed` status, but no current-week field and no end date. | "Mid-programme" (Q2) has to be inferred from start date, status and the furthest progress row. The assessment must say it is inferred. | `models/Cohort.ts:57, :83` |
+| G3 | **No record says which week a cohort is in.** A cohort has a start date and a status, but no current-week field and no end date. | "Mid-programme" (Q2) has to be inferred, and the assessment must say so. See G11 for why `status` can't be used the way it looks. | `models/Cohort.ts:57, :83` |
 | G4 | **Gating is computed when a student loads a page, never stored, and any error unlocks the card.** | Who would be newly locked (Q5) can only be predicted by re-running the gating function. There's no stored "before" to compare against. A prediction may undercount, because errors count as unlocked. | `services/timeline/timelineGatingService.ts:13-17, :20-21` |
-| G5 | **The main publish path creates cards with no programme or cohort.** `createCard(input)` passes neither field, although the topic-pack path does pass `program_id`. | It isn't clear which cohorts see a published week's cards. I haven't yet found where the student feed decides this, so cohort scope for Q3 is unknown until I do. | `services/composer/publishService.ts:81` vs `:113` |
-| G6 | **Re-publish leaves both versions.** Old card IDs stay in `published_card_ids` and the cards stay live. | Q7 can say *that* both are visible. *Who* has actually seen each version depends on G5. | `services/composer/publishService.ts:36-41, :84` |
-| G7 | **Dara holds none of the five required tools.** Its six granted tools are different ones. | Today the assessment can only be done by a person, by hand, or from code and the synced snapshot. Nothing here requests a tool. | `.colaberry/agent-domain.json` → `agent.tools_granted` |
+| ~~G5~~ | **Resolved.** Published cards carry no cohort because the Timeline is global. Every enrolled, paid student sees the same cards. | Cohort scope for Q3 is known: **all** enrolled paid students in every cohort, or Week 0 only for the free tier. | `services/timeline/timelineService.ts:158-173, :214-217` @33fe450d |
+| G6 | **Re-publish leaves both versions, for everyone.** Old card IDs stay in `published_card_ids`, and the old cards stay live. Because the Timeline is global, every enrolled student sees both. | Q7's answer is "yes, every enrolled student, until someone prunes the old cards". | `services/composer/publishService.ts:36-41, :84` |
+| G7 | **Dara holds none of the five required tools.** The agent row is the record, and it holds six other tools. The newer Agent Factory grant ledger is empty, which is why some readings say "no tools" (Ali, 2026-12-03). | Today the assessment can only be done by a person, by hand, or from code and the synced snapshot. Nothing here requests a tool. | `.colaberry/agent-domain.json` → `agent.tools_granted` |
 | G8 | **No live data.** This scope was built from code and the synced snapshot, with no access to the production tables. | No count in this document is real yet. Section 4 is a template with no figures. | n/a |
-| G9 | **The requirement isn't validated.** Swati hasn't confirmed scope, exceptions or success measures. | Everything here is a proposal until she does. | record `validation_dependency`; `blocked_by[1]` |
-| G10 | **"AI Architect accelerator" isn't a programme name in the code.** "AI Architect" appears as a level name and a certification, and the canonical programme is a single ID that owns 13 week blueprints. | The assessment names the programme by ID until Swati confirms it is the same thing. | `config/env.ts:389`; `data/weekBlueprints.ts:26-27` |
+| G9 | **The requirement isn't validated.** Swati answered the scoping questions on 2026-12-03 (section 5), but hasn't yet confirmed the requirement itself. | The scope is agreed in direction; the requirement stays `draft` until she confirms it. | record `validation_dependency`; `blocked_by[1]` |
+| ~~G10~~ | **Resolved.** The canonical programme is the Forward Deployed AI Engineer Accelerator (Swati, 2026-12-03). Its 13 blueprints are Week 0 plus the 12 course weeks. | The assessment uses the new name. The platform still recognises both names. | `data/weekBlueprints.ts:26-27`; `__tests__/programRenameMatchers.test.ts:1-6` @33fe450d |
+| G11 | **A cohort's `status` doesn't mean what it looks like.** `open` means *taking sign-ups*, and exactly one batch is open at a time. On the 1st of each month the previous batch is set to `closed`, and "closing does not remove access": portal, curriculum and gating all follow the **enrollment**, never the cohort's status. I found no code that sets a cohort to `completed`, so it seems to be set only by hand. | A cohort that is mid-programme is usually **`closed`**, not `open`. A test that requires `status = open` would find only the newest batch and miss the cohorts actually in progress. | `services/batch/batchRolloverService.ts:9-15, :115-123` @33fe450d |
+| G12 | **The platform has no way to show an edit only to new students.** The Timeline is global (G5), a re-publish creates **new** cards with new IDs and leaves the old ones live (G6), and a student's progress is stored per card. | A student who completed the old card keeps that completion, **on the old card only**. The new version is a different card, so it appears unfinished to them, and to everyone else. Every phase 1 assessment must report this. | `services/composer/publishService.ts:36-41`; `services/timeline/timelineService.ts:255` @33fe450d |
 
 ---
 
@@ -110,22 +128,28 @@ An assessment that quietly leaves a factor out is worse than one that says the f
 This is a template. Every value is a placeholder, because no real change has been assessed (G8).
 
 > **Proposed change:** `<what>`, touching `<weeks / cards / lessons>`, raised by `<name>` on `<date>`
-> **Programme:** `<program_id>` · **Cohorts mid-programme:** `<n>` (inferred, see G3)
+> **Programme:** Forward Deployed AI Engineer Accelerator (`<program_id>`) · **Cohorts mid-programme:** `<n>` (inferred, see G3 and G11)
 >
 > | Cohort | Students | Not reached | In progress | Completed | Progress orphaned | Gating moves | Readiness moves | Sees both versions |
 > |---|---|---|---|---|---|---|---|---|
 > | `<cohort>` | `<n>` | `<n>` | `<n>` | `<n>` | `<n / unknown>` | `<n / unknown>` | `<n / unknown>` | `<yes / no / unknown>` |
 >
+> **What students who completed the old version will see:** their completion stays on the old card; the new card appears unfinished (G12).
 > **Unknown, and why:** `<each unknown, with its gap number>`
 > **Sources read:** `<table / file : line>` for every figure
-> **Decision:** `<named human>` decides whether to proceed. Dara has applied nothing.
+> **Decision:** Swati Raman decides whether to proceed. Dara has applied nothing.
 
 ---
 
-## 5. Open questions for Swati
+## 5. Answers from Swati and Ali (2026-12-03), and what is still open
 
-1. **The R0 acceptance question.** What would a slug rename do to students' progress, and who decides on a change? (This is the story's single criterion, and only Swati can satisfy it.)
-2. **Scope.** Which changes count: all four kinds in Q1, or a subset to start with?
-3. **Mid-programme.** Is "started and not completed" the right test, given G3?
-4. **Success measure at R5.** Which real past changes would form the agreed set to compare Dara's assessment against a reviewer's?
-5. **The programme.** Is the canonical programme (`data/weekBlueprints.ts:27`) the AI Architect accelerator?
+| # | Question | Answer | Status |
+|---|---|---|---|
+| 1 | **The R0 acceptance question:** what would a slug rename do to students' progress, and who decides on a change? | **What it would do:** cards link to their type by slug, so changing a slug would cut student progress off from the type (G1). That makes it something that must never be allowed. **Swati:** a rename changes only the type's `label` (its display name); the slug and id stay fixed once a type is in use. **Ali:** this is already enforced, not left to convention. The admin screen has no slug field. The save path copies only a list of editable fields that excludes `slug`, and a slug sent in a patch is silently dropped. Restoring an old version goes through the same list. Only creating a component sets a slug. I confirmed all of this in the code. **Who decides:** Swati; Ali isn't in the approval path (section 0). | Answered in writing. To confirm at the meeting before ticking. Evidence: `services/components/componentService.ts:18-30, :67-82, :141-145` @33fe450d |
+| 2 | **Scope:** which changes count? | Phased, starting with edits to a week's content and re-publishing (section 1, "The order the work is built in"). | **Agreed** |
+| 3 | **Mid-programme:** what's the test? | **Swati proposed:** the start date has passed, the status is `open`, and at least one enrollment is active. **But** `open` means "taking sign-ups", so that test would miss the cohorts actually in progress, which are usually `closed` (G11). **Suggested instead:** the start date has passed, the status isn't `completed`, and at least one enrollment is `active`. | **Open:** Swati to confirm the revised test. Answers her question about `closed` versus `completed` |
+| 4 | **Edits to a week's content:** how does an edit reach only new students? | **Swati's rule:** an edit applies to new students, students who completed the old version keep their progress, and a newly added card shows to all students. **What the platform does:** it has no way to show an edit only to new students (G12). Every enrolled student sees the same cards, a re-publish adds the new version for everyone and leaves the old one live, and earlier completions stay on the old card only. | **Open:** the rule and the platform disagree. Swati and Ali to decide whether the platform should support "new students only", or whether the rule changes. Either way, each assessment reports what students will actually see. |
+| 5 | **Success measure at R5** | Pick **3 to 5 real past curriculum changes** together, and compare Dara's assessment with a reviewer's judgment of each. | **Agreed;** the changes are still to be chosen |
+| 6 | **The programme** | The Forward Deployed AI Engineer Accelerator (renamed 2026-11-17). Its 13 blueprints are Week 0 plus 12 course weeks. | **Answered** (G10 resolved) |
+| 7 | **Who decides on a change for a live cohort** | Swati. Ali isn't in the approval path; she consults him first when unsure. | **Answered** |
+| 8 | **Dara's tools** | The agent row is the record: six tools, none of them the five this capability needs (G7). | **Answered** |

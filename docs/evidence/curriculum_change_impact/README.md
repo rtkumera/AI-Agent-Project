@@ -20,6 +20,18 @@ Every platform reference below points at code in `ColaberryEnterprise_AI_Leaders
 
 **Not met, and not ticked.** Only Swati can meet it. The scope gives her what she needs to answer: Q4, G1 (`models/TimelineCard.ts:32`, where the type slug is a foreign key by convention only), Q9, and open question 1 in section 5. `.colaberry/progress.json` leaves it `passed: false`.
 
+## Update, 2026-12-03
+
+Swati's and Ali's replies are in section 5 of the scope. The criterion's two parts are now answered in writing:
+- **What a slug rename would do:** it would cut student progress off from the type, so it must never happen. It can't: the slug is excluded from the editable fields, on both edit and restore (`services/components/componentService.ts:18-30, :67-82, :141-145` @33fe450d).
+- **Who decides:** Swati, and Ali confirmed he isn't in the approval path.
+
+It stays unticked until Swati confirms it at the meeting.
+
+Two findings change the scope:
+- **The Timeline is global, and there's no "new students only" path (G12).** This contradicts Swati's rule for edits.
+- **A cohort that's mid-programme is usually `closed`, not `open` (G11).** This affects the proposed mid-programme test.
+
 ## What did not change
 
 - No agent, tool grant or autonomy level was touched. The capability stays `draft` at `autonomy:R0`, and its ceiling stays `autonomy:R5`.
