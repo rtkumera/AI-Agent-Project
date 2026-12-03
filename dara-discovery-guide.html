@@ -408,7 +408,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt>Asks</dt><dd>Dara already flags a curriculum gap for Swati every morning. Exactly what makes a day produce a flag, and what makes it produce nothing?</dd>
           <dt class="first">Finds</dt><dd class="first">Two triggers: no blueprints at all, or a school-wide average quality above 0 and below 65. Dara writes at most one task, skips it if the same flag is already open, and never closes it. The code differs from the story in six places, including two on-switches and a worst case that stays silent.</dd>
           <dt>Key numbers</dt><dd>Runs at 06:10 Chicago time with no LLM call. Starts at R0, ceiling R6. Not human-reserved.</dd>
-          <dt>Leads to</dt><dd>Swati states the rule unprompted, which is the R0 acceptance criterion, and decides on the six differences. It isn't ticked yet.</dd>
+          <dt>Leads to</dt><dd>On 3 December Swati and Ali decided. The silent worst case is a defect, and Ali is filing a fix, along with a fixed list of statuses and a corrected comment. The school-wide average is accepted for R0. Still open: who owns the new "nothing scored" flag, and which screen closes a task. The acceptance criterion isn't ticked until Swati states the rule unprompted.</dd>
         </dl>
       </article>
 
@@ -1493,7 +1493,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     <div class="answer">
       <div class="eyebrow">The capability · <code>curriculum.daily_curriculum_gap_flagging</code></div>
       <div class="verdict">Every morning Dara checks curriculum quality and flags <em>at most one</em> gap to Swati. At R0 the job is to write down <em>exactly</em> when she does, and when she stays silent.</div>
-      <p>This behaviour is already built and running. It used to belong to an older agent called <code>WorkforceCurriculumDirector</code> before it was merged into Dara (page 6). Its purpose is to give Swati one specific, evidence-carrying curriculum gap a day as a task in her queue, so she isn't discovering a weak week after students have already sat through it. <b>The requirement is still a draft.</b> Swati hasn't confirmed it.</p>
+      <p>This behaviour is already built and running. It used to belong to an older agent called <code>WorkforceCurriculumDirector</code> before it was merged into Dara (page 6). Its purpose is to give Swati one specific, evidence-carrying curriculum gap a day as a task in her queue, so she isn't discovering a weak week after students have already sat through it. <b>The requirement is still a draft.</b> Swati and Ali replied on 3 December. Their decisions are further down this page.</p>
     </div>
     <div class="howto">
       <div><b>What this page asks</b>What makes a day produce a flag, what makes it produce nothing, and who closes the task?</div>
@@ -1572,8 +1572,8 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     <h2><span class="req">Dara opens the task · a person moves it</span>The dedup key, and who closes</h2>
     <ol class="reasons">
       <li><div><b>Only two keys exist.</b><p>The key is <code>source_rec_key</code>: <code>curriculum.first</code> or <code>curriculum.improve</code>. A task counts as open while its status is <code>assigned</code>, <code>planning</code>, <code>working</code> or <code>needs_approval</code>, so there's at most one open flag of each kind. <span class="cite">directorActions.ts:22-27</span></p></div></li>
-      <li><div><b>Dara only ever writes "assigned".</b><p>No code in the platform's services was found that changes a workforce task's status afterwards. Moving or closing the task is a person's job. <span class="cite">directorActions.ts:59</span></p></div></li>
-      <li><div><b>A closed flag comes back if nothing changed.</b><p>If a person closes the task without fixing the curriculum, the next morning writes a new one. Status is free text, so even a mistyped status counts as closed. <span class="cite">WorkforceTask.ts:26</span></p></div></li>
+      <li><div><b>Dara only ever writes "assigned".</b><p>The only code that changes a task's status afterwards is the admin-only route <code>PUT /api/admin/workforce/tasks/:id</code>. <b>No admin screen calls it</b>: the Workforce page shows completed counts but has no button to move or close a task. So only a person can close one, but today there's no screen to do it with. <span class="cite">directorActions.ts:59 · workforceRoutes.ts:20 · workforceService.ts:190-194 (@33fe450)</span></p></div></li>
+      <li><div><b>A closed flag comes back if nothing changed.</b><p>If a person closes the task without fixing the curriculum, the next morning writes a new one. The database stores status as free text, so a mistyped status would count as closed. The admin save path already refuses anything outside eight fixed statuses, which leaves only direct database writes exposed. <span class="cite">WorkforceTask.ts:26 · workforceService.ts:189-191 (@33fe450)</span></p></div></li>
       <li><div><b>Nobody measures whether Swati acts on it.</b><p>No field records when a task was acted on, so the charter's KPI is <b>UNMEASURED</b>. <span class="cite">ROLE_CHARTER_v1.md:40</span></p></div></li>
     </ol>
   </section>
@@ -1600,11 +1600,40 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     <h2><span class="req">For Swati and Ali to settle · nothing was changed</span>Where the code and the story disagree</h2>
     <div class="checks">
       <div class="check"><h4>D1 · Two on-switches, not one</h4><span class="chip unknown">differs</span><p>The story says switching Dara off makes the write a no-op "via <code>isDaraEnabled</code>". Switching her off does stop it, but through the outer cron wrapper; <code>isDaraEnabled</code> isn't used on this path. The inner gate also checks the old <code>WorkforceCurriculumDirector</code> row, and both must be on. <span class="cite">cronInstrumentation.ts:46-52 · directorActions.ts:71</span></p></div>
-      <div class="check"><h4>D2 · A code comment is out of date</h4><span class="chip unknown">stale</span><p>The scheduler says the director passes <code>'Dara'</code> to the inner gate. It actually passes <code>'WorkforceCurriculumDirector'</code>, which is what the coverage contract asks for: the behaviour keeps its own row and kill switch. <span class="cite">aiOpsScheduler.ts:124-125 · COVERAGE_CONTRACT.md:11</span></p></div>
+      <div class="check"><h4>D2 · A code comment is out of date</h4><span class="chip unknown">stale</span><p>The scheduler says the director passes <code>'Dara'</code> to the inner gate. It actually passes <code>'WorkforceCurriculumDirector'</code>, which is what the coverage contract asks for: the behaviour keeps its own row and kill switch. <span class="cite">aiOpsScheduler.ts:124-125, now :131-132 · COVERAGE_CONTRACT.md:11</span></p></div>
       <div class="check"><h4>D3 · The quality score isn't stored as text</h4><span class="chip unknown">differs</span><p>The story calls it an "unconstrained STRING-backed score". It's an <code>INTEGER</code>, not null, defaulting to 0. The other half of that exception holds: <code>program_id</code> and <code>cohort_id</code> have no foreign key. <span class="cite">CurriculumBlueprint.ts:104-105, :133</span></p></div>
       <div class="check"><h4>D4 · It isn't "one specific gap"</h4><span class="chip notmet">overstated</span><p>The story says "one specific gap" and the charter says "a course area". The rule uses one school-wide average, and the task never names a week, blueprint or programme. <span class="cite">directors.ts:53 · ROLE_CHARTER_v1.md:25</span></p></div>
       <div class="check"><h4>D5 · Unscored blueprints distort the average</h4><span class="chip notmet">not in any document</span><p>They count as 0. That can raise a flag when the scored blueprints are fine, and it hides the worst case, where an average of exactly 0 gives no flag.</p></div>
       <div class="check"><h4>D6 · Run counts are pooled</h4><span class="chip known">confirmed</span><p>The story's blocker holds: one row counts all three of Dara's morning jobs. <span class="cite">SUPERVISOR_HEALTH_AUDIT_2026-10-06.md:181-205</span></p></div>
+      <div class="check"><h4>D7 · Task status is free text</h4><span class="chip unknown">added by Swati</span><p>The database accepts any text as a status, so a typo counts as closed and the flag comes back the next day. The admin save path already refuses unknown statuses. <span class="cite">WorkforceTask.ts:26 · workforceService.ts:189-191 (@33fe450)</span></p></div>
+    </div>
+    <p class="small">Swati confirmed on 3 December that all of these still hold in the latest platform code. A recheck at commit <code>33fe450</code> found the same behaviour, with only line numbers moved.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Swati's and Ali's replies · 3 December</span>What was decided</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Difference</th><th>Decision</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>D5 · Silent worst case</td><td><b>A defect, and Swati's top item.</b> Average only the scored blueprints, and raise a separate flag when blueprints exist but none is scored.</td><td><span class="chip open">Ali filing</span></td></tr>
+          <tr><td>D7 · Free-text status</td><td>Limit status to a fixed list at the source, so a typo can't close a task.</td><td><span class="chip open">Ali filing</span></td></tr>
+          <tr><td>D2 · Old comment</td><td>Correct the comment in <code>aiOpsScheduler.ts</code>.</td><td><span class="chip open">Ali filing</span></td></tr>
+          <tr><td>D4 · School-wide average</td><td><b>Accepted for R0.</b> Naming the weak week or programme is a requirement for a later rung.</td><td><span class="chip known">logged</span></td></tr>
+          <tr><td>D1 · Two switches</td><td>Keep the code. Update the story to name both rows.</td><td><span class="chip unknown">story change</span></td></tr>
+          <tr><td>D3 · Score wording</td><td>Correct the story: it's a whole number, defaulting to 0.</td><td><span class="chip unknown">story change</span></td></tr>
+          <tr><td>D6 · Pooled run counts</td><td>Track each morning timer separately, later. It doesn't block R0.</td><td><span class="chip reserved">deferred</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="checks">
+      <div class="check"><h4>Who owns the new "nothing scored" flag?</h4><span class="chip notmet">open · Swati</span><p>The fix makes a case visible that is invisible today. Ali points out that on the day it first fires, someone has to act on it, and naming that person is Swati's call.</p></div>
+      <div class="check"><h4>Which screen closes a task?</h4><span class="chip notmet">open · Swati &amp; Ali</span><p>No admin screen calls the status route, so "only a human closes the task" can't be signed off until the intended way is named.</p></div>
+      <div class="check"><h4>The story changes have to be made at the source</h4><span class="chip unknown">open</span><p>The story file is synced from the platform by the build-plan bot, so an edit in this repo would be overwritten. The wording needs changing in the platform's capability record.</p></div>
+    </div>
+    <div class="callout">
+      <h3>Ali on Dara's tools: the agent row is the record</h3>
+      <p>Dara holds six tools: <code>flag_curriculum_content_gaps</code>, <code>flag_certification_readiness</code>, <code>scan_curriculum_integrity</code>, <code>monitor_curriculum_video_health</code>, <code>respond_to_curriculum_dm</code> and <code>escalate_to_human</code>. The platform has two tool surfaces. The older <code>tools_granted</code> list is live and read at runtime. The newer Agent Factory grant ledger is empty: four requests were filed there and none was granted. Anyone who checks only the new one concludes that Dara has no tools.</p>
     </div>
   </section>
 
@@ -1619,7 +1648,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
         <li>that the average is school-wide, and unscored blueprints count as 0</li>
         <li>that only a person closes the task, and a closed task comes back the next day if nothing changed</li>
       </ul>
-      <p class="small">It's left <code>passed: false</code> in <code>.colaberry/progress.json</code>. Later steps for this capability are separate stories: L1 doing it by hand with a run log, L2 doing it in the app, L3 a tool request, and L4 the agent doing it while a person watches.</p>
+      <p class="small">It's left <code>passed: false</code> in <code>.colaberry/progress.json</code>. Swati's reply shows she knows the rule, but the criterion asks her to state it unprompted, so it's ticked only after she does. Her meeting with Ruth is the natural place. Later steps for this capability are separate stories: L1 doing it by hand with a run log, L2 doing it in the app, L3 a tool request, and L4 the agent doing it while a person watches.</p>
     </div>
   </section>
 
@@ -1632,7 +1661,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     <details>
       <summary>Sources for the daily gap flag</summary>
       <div>
-        <p class="small">Platform: <code>ColaberryEnterprise_AI_LeadershipAccelerator</code> @ <code>a284987</code>. All 28 citations in the record were checked line by line. The full record is <code>docs/capabilities/daily_curriculum_gap_flagging/R0-RULE-RECORD.md</code>, and the evidence for Swati is <code>docs/evidence/daily_curriculum_gap_flagging/README.md</code>.</p>
+        <p class="small">Platform: <code>ColaberryEnterprise_AI_LeadershipAccelerator</code> @ <code>a284987</code>, rechecked on 3 December at <code>33fe450</code>. All 28 citations in the record were checked line by line, and the record lists the lines that have moved. Decisions come from Swati's and Ali's emails of 3 December. The full record is <code>docs/capabilities/daily_curriculum_gap_flagging/R0-RULE-RECORD.md</code>, and the evidence for Swati is <code>docs/evidence/daily_curriculum_gap_flagging/README.md</code>.</p>
         <ul class="src">
           <li>services/ops/directors.ts:52-53 · ops/schoolSignals.ts:34-35, 86, 105</li>
           <li>services/workforce/directorActions.ts:22-27, 41-68, 71 · workforce/workforceAgentRuntime.ts:66-73, 141-198</li>
