@@ -285,6 +285,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
       <button class="tab" role="tab" id="tab-tasks" aria-controls="tasks" aria-selected="false"><span class="n">5</span>Three proposed tasks</button>
       <button class="tab" role="tab" id="tab-legacy" aria-controls="legacy" aria-selected="false"><span class="n">6</span>Legacy migration plan</button>
       <button class="tab" role="tab" id="tab-gapflag" aria-controls="gapflag" aria-selected="false"><span class="n">7</span>R0: Daily gap flag</button>
+      <button class="tab" role="tab" id="tab-impact" aria-controls="impact" aria-selected="false"><span class="n">8</span>Assessment scope</button>
     </div>
   </nav>
 </header>
@@ -295,14 +296,14 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
 <div class="wrap">
 
   <section class="block">
-    <div class="eyebrow">Overview · six reports and the first R0 record on one page</div>
+    <div class="eyebrow">Overview · six reports and two capability pages on one page</div>
     <div class="answer">
       <div class="eyebrow">The short version</div>
       <div class="verdict">Dara is <em>already running</em>, and <s>none</s> of what she does has been approved by the person accountable for her.</div>
       <p>Across six reports, the same picture keeps coming back. Dara is one tool-using AI employee that answers students, opens handoff tickets, writes Basecamp to-dos and runs daily scans. Ali, the DRI, authorized all of it. Swati Raman, her accountable manager, hasn't yet approved a single capability, autonomy level or duty, and a timer, not a person, closed every approval request on record. Every report ends at the same next step: read what production actually holds, then ask Swati.</p>
     </div>
     <div class="howto">
-      <div><b>What this page is</b>A one-page summary of reports 1–6 and the R0 record on page 7: what each asks, what it found, and what it leads to.</div>
+      <div><b>What this page is</b>A one-page summary of reports 1–6 and the capability pages 7–8: what each asks, what it found, and what it leads to.</div>
       <div><b>How the six fit together</b>What Dara is (1), what she's made of (2), whose work she takes on (3), how to ask her manager (4), what to test first (5), and how to retire the agents she replaces (6).</div>
       <div><b>How to use it</b><span>Read this page first, then open any report from its card for the detail and the <a class="term" href="#g-citation">file:line citations</a>.</span></div>
     </div>
@@ -409,6 +410,16 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt class="first">Finds</dt><dd class="first">Two triggers: no blueprints at all, or a school-wide average quality above 0 and below 65. Dara writes at most one task, skips it if the same flag is already open, and never closes it. The code differs from the story in six places, including two on-switches and a worst case that stays silent.</dd>
           <dt>Key numbers</dt><dd>Runs at 06:10 Chicago time with no LLM call. Starts at R0, ceiling R6. Not human-reserved.</dd>
           <dt>Leads to</dt><dd>On 3 December Swati and Ali decided. The silent worst case is a defect, and Ali is filing a fix, along with a fixed list of statuses and a corrected comment. The school-wide average is accepted for R0. Still open: who owns the new "nothing scored" flag, and which screen closes a task. The acceptance criterion isn't ticked until Swati states the rule unprompted.</dd>
+        </dl>
+      </article>
+
+      <article class="el s-page">
+        <div class="el-head"><span class="idx">8</span><h3>Assessment scope</h3><a class="go" href="#impact">Open page 8 →</a></div>
+        <dl>
+          <dt>Asks</dt><dd>Before a curriculum change reaches a cohort already mid-programme, what must an assessment answer, which records answer it, and what can't be seen?</dd>
+          <dt class="first">Finds</dt><dd class="first">Nine questions, built in three phases, starting with edits to a week's content and re-publishing. Every enrolled student sees the same Timeline, so a re-publish shows both versions to everyone, and nothing shows an edit only to new students. A slug can't be renamed. A mid-programme cohort is usually "closed", not "open".</dd>
+          <dt>Key numbers</dt><dd>Ceiling R5, and Swati decides. Dara holds 0 of the 5 tools it needs. 12 gaps, 2 of them now resolved.</dd>
+          <dt>Leads to</dt><dd>Confirm the R0 answer at the meeting, settle the mid-programme test and the "new students only" rule, agree who saves the export, and pick 3–5 past changes to measure against.</dd>
         </dl>
       </article>
 
@@ -1676,12 +1687,194 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
 
 </div>
 </div>
+
+<div class="page" id="impact" role="tabpanel" aria-labelledby="tab-impact" hidden>
+<div class="wrap">
+
+  <section class="block">
+    <div class="eyebrow">Scope · <code>docs/capabilities/curriculum_change_impact/ASSESSMENT-SCOPE.md</code> · platform @ <code>a284987</code>, new findings @ <code>33fe450</code></div>
+    <div class="answer">
+      <div class="eyebrow">The capability · <code>curriculum.curriculum_change_impact_on_live_cohorts</code></div>
+      <div class="verdict">Before a curriculum change reaches a cohort that's already running, Dara puts together <em>what it would do to students</em>, and Swati decides. The change itself is never Dara's.</div>
+      <p>The programme is the <b>Forward Deployed AI Engineer Accelerator</b> (renamed on 17 November from "AI Systems Architect Accelerator"): Week 0 plus 12 course weeks. Ali approved this as Ruth's capability and asked for three things: what the assessment must answer, which records answer it, and what can't be seen. <b>It's scoping only.</b> Nothing is built, and the requirement stays draft. Swati and Ali replied on 3 December, and their answers are below.</p>
+    </div>
+    <div class="howto">
+      <div><b>What this page asks</b>What must an assessment answer before a change goes live, and where do the answers come from?</div>
+      <div><b>Why it matters to you</b><span>Two answers from the platform contradict what Swati expected. Both need a decision before the first assessment can be written.</span></div>
+      <div><b>How to read it</b><span>Start with the boundary and the nine questions, then the two surprises, then the next steps at the bottom.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">From the scope and the code</span>The capability in numbers</h2>
+    <div class="figs six">
+      <div class="fig"><div class="fig-num">R0<small>→R5</small></div><div class="fig-label">start and ceiling</div><p>At R5 Dara writes the assessment beside a reviewer's own, and applies nothing. A person decides at every level.</p></div>
+      <div class="fig known"><div class="fig-num">9</div><div class="fig-label">questions</div><p>Q1–Q9: what changes, who is mid-programme, who has reached it, what breaks, and who decides.</p></div>
+      <div class="fig known"><div class="fig-num">3</div><div class="fig-label">phases</div><p>Week content edits first, then tests and weights, then card-type behaviour. Version 1 is phase 1 only.</p></div>
+      <div class="fig unknown"><div class="fig-num">12</div><div class="fig-label">gaps, 2 resolved</div><p>Things the platform can't show. "Unknown" is never reported as "no impact".</p></div>
+      <div class="fig unknown"><div class="fig-num">0<small>/5</small></div><div class="fig-label">required tools held</div><p>All five only read or log. Dara holds six other tools. Nothing has been requested.</p></div>
+      <div class="fig"><div class="fig-num">1</div><div class="fig-label">Timeline for everyone</div><p>Every enrolled student in every cohort sees the same cards. <span class="cite">timelineService.ts:158-173 (@33fe450)</span></p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Ali: "never the change itself"</span>The boundary</h2>
+    <p>Dara reads the records, assembles the assessment and hands it to Swati. If the work ever needs one of these five actions, it has crossed the line and stops.</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Out of bounds</th><th>Where it lives</th></tr></thead>
+        <tbody>
+          <tr><td>Publishing a week to the Timeline</td><td><span class="cite">composer/publishService.ts:42</span></td></tr>
+          <tr><td>Taking a curriculum snapshot</td><td><span class="cite">admin/previewRoutes.ts:30</span></td></tr>
+          <tr><td>Promoting a snapshot to live</td><td><span class="cite">admin/previewRoutes.ts:65</span></td></tr>
+          <tr><td>Rolling curriculum back</td><td><span class="cite">curriculumVersioningService.ts:55</span></td></tr>
+          <tr><td>Writing a readiness snapshot</td><td><span class="cite">certPrep/certReadinessService.ts:289</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><b>Who decides:</b> Swati. Ali confirmed he isn't in the approval path. He can see each change, and when Swati is unsure she asks him <em>before</em> approving.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Ali's ask 1</span>What the assessment must answer</h2>
+    <ol class="reasons">
+      <li><div><b>Q1 · What exactly is changing?</b><p>A week's content, a re-publish, a test or weight, or how a card type works, and which weeks and cards it touches.</p></div></li>
+      <li><div><b>Q2 · Which cohorts are mid-programme now?</b><p>The test is still open (next steps, item 2).</p></div></li>
+      <li><div><b>Q3 · Who has reached the changed weeks?</b><p>For each student: not reached, in progress or completed, with a count for each group.</p></div></li>
+      <li><div><b>Q4 · Would existing progress be orphaned?</b><p>Does the change remove a card or type that progress points to? A slug rename belongs here only as something that must never happen, and the platform already prevents it.</p></div></li>
+      <li><div><b>Q5 · Does gating move?</b><p>Who becomes newly locked, newly unlocked, or stuck behind a prerequisite that's gone.</p></div></li>
+      <li><div><b>Q6 · Does a readiness figure move?</b><p>Whose, from what to what, and have they already seen the old one?</p></div></li>
+      <li><div><b>Q7 · After a re-publish, are both versions visible?</b><p>To whom, and until which named person removes the old cards.</p></div></li>
+      <li><div><b>Q8 · What is unknown, and why?</b><p>Each unknown names its gap.</p></div></li>
+      <li><div><b>Q9 · Who decides, and what do they need?</b><p>Swati.</p></div></li>
+    </ol>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Phase</th><th>Kind of change</th><th>Why this order</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · first version</b></td><td>Edits to a week's content, and re-publishing that week</td><td>The most common change, and the platform can tell which students are affected</td></tr>
+          <tr><td>2</td><td>Tests and how much they count</td><td>Readiness history can be compared before and after</td></tr>
+          <tr><td>3</td><td>How a card type works</td><td>The platform can't tell which students use a type, so for now the answer would be "unknown"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The order was agreed with Swati on 3 December.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Ali's ask 2</span>The records that answer them</h2>
+    <div class="flow">
+      <div class="step"><h4>Blueprint</h4><div><span><code>curriculum_blueprints</code>: one per week. It keeps the IDs of every card it has published.</span><span class="cite">CurriculumBlueprint.ts:105-106, :137</span></div></div>
+      <div class="step"><h4>Cards</h4><div><span><code>timeline_cards</code>: what students see. Cohort is always empty, because the Timeline is global.</span><span class="cite">TimelineCard.ts:150-173</span></div></div>
+      <div class="step"><h4>Progress</h4><div><span><code>timeline_card_progress</code>: one row per student per card, with status and dates.</span><span class="cite">TimelineCardProgress.ts:51-74</span></div></div>
+      <div class="step"><h4>Enrollment → cohort</h4><div><span><code>enrollments</code> and <code>cohorts</code>: who is active, and when each cohort started.</span><span class="cite">Enrollment.ts:158, :217 · Cohort.ts:57, :83</span></div></div>
+      <div class="step"><h4>Readiness</h4><div><span><code>cert_readiness_snapshots</code>: appended, never overwritten, so before and after can be compared (phase 2).</span><span class="cite">CertReadinessSnapshot.ts:77-92</span></div></div>
+    </div>
+    <div class="checks">
+      <div class="check"><h4>Only the Timeline is live</h4><span class="chip known">corrected 3 Dec</span><p>The older module and lesson tree is the "pre-Timeline authoring model: nothing in the Curriculum Composer writes it". The assessment doesn't read it. <span class="cite">AdminCurriculumTab.tsx:7-27 (@33fe450)</span></p></div>
+      <div class="check"><h4>The admin course view</h4><span class="chip known">view only</span><p>A cohort's Curriculum tab shows what it's taught, week by week. One admin call returns every week; a second returns one student's progress. Nothing on it edits curriculum. <span class="cite">acceleratorRoutes.ts:205-206 (@33fe450)</span></p></div>
+    </div>
+    <p class="small">The full table in section 2 of the scope has 14 tables and 4 services, each marked joinable, linked by convention only, or not traceable.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Found on 3 December · both need a decision</span>Two answers that change the scope</h2>
+    <div class="callout">
+      <h3>There's no way to show an edit only to new students (G12)</h3>
+      <div class="vs">
+        <div><b>Swati's rule</b><span>An edit applies to new students. Students who completed the old version keep their progress. A newly added card shows to everyone.</span></div>
+        <div><b>What the platform does</b><span>Every enrolled student sees the same cards. A re-publish creates <em>new</em> cards and leaves the old ones live for everyone. Progress is stored per card.</span></div>
+        <div><b>What students would see</b><span>A completion stays on the old card only. The new version is a different card, so it looks unfinished to them, and to everyone else.</span></div>
+      </div>
+      <p class="small"><span class="cite">publishService.ts:36-41 · timelineService.ts:255 (@33fe450)</span></p>
+    </div>
+    <div class="callout">
+      <h3>A cohort mid-programme is usually "closed", not "open" (G11)</h3>
+      <div class="vs">
+        <div><b>What "open" means</b><span>Taking sign-ups. Exactly one batch is open at a time.</span></div>
+        <div><b>What happens monthly</b><span>On the 1st, the previous batch is set to <code>closed</code>, and "closing does not remove access". Students keep going.</span></div>
+        <div><b>Why it matters</b><span>Swati's proposed test (status <code>open</code>) would find only the newest batch and miss the cohorts actually in progress.</span></div>
+      </div>
+      <p class="small"><b>Suggested instead:</b> the start date has passed, the status isn't <code>completed</code>, and at least one enrollment is active. No code sets a cohort to <code>completed</code>, so that seems to be done by hand. <span class="cite">batchRolloverService.ts:9-15, :115-123 (@33fe450)</span></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Ali's ask 3</span>What can't be seen</h2>
+    <div class="checks">
+      <div class="check"><h4>G1 · No enforced link from a type to its students</h4><span class="chip unknown">phase 3</span><p>A card holds its type as plain text, not a foreign key. That's why card-type changes come last. A slug can't be renamed, so progress isn't at risk. <span class="cite">TimelineCard.ts:32</span></p></div>
+      <div class="check"><h4>G2 · The version diff can't be reached</h4><span class="chip notmet">platform bug</span><p>Another route catches the request first, and the diff only covers the old tree. Changes are compared by hand. <span class="cite">previewRoutes.ts:20, :75</span></p></div>
+      <div class="check"><h4>G3 · No record of a cohort's current week</h4><span class="chip unknown">inferred</span><p>Only a start date and a status, so "mid-programme" is inferred, and the assessment says so. <span class="cite">Cohort.ts:57, :83</span></p></div>
+      <div class="check"><h4>G4 · Gating is never stored</h4><span class="chip unknown">predicted</span><p>It's computed on page load, and any error unlocks the card, so a prediction may undercount. <span class="cite">timelineGatingService.ts:13-21</span></p></div>
+      <div class="check"><h4>G6 · A re-publish leaves both versions</h4><span class="chip notmet">for everyone</span><p>Old cards stay live until someone removes them. <span class="cite">publishService.ts:36-41, :84</span></p></div>
+      <div class="check"><h4>G7–G9 · No tools, no live data, not validated</h4><span class="chip open">today</span><p>Dara holds none of the five tools, no production data was read, and Swati hasn't confirmed the requirement. No figure in the scope is real yet.</p></div>
+    </div>
+    <p class="small"><b>Resolved:</b> G5 (cards have no cohort because the Timeline is global) and G10 (the programme name).</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Swati's and Ali's replies · 3 December</span>What's answered</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Question</th><th>Answer</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>The R0 question: what would a slug rename do, and who decides?</td><td>It would cut progress off from the type, so it must never happen, and it can't: the slug isn't an editable field, on edit or restore. Swati decides.</td><td><span class="chip open">confirm at meeting</span></td></tr>
+          <tr><td>Which changes count</td><td>Phased, starting with week content edits and re-publishing.</td><td><span class="chip known">agreed</span></td></tr>
+          <tr><td>Success measure at R5</td><td>Compare Dara's assessment with a reviewer's on 3–5 real past changes.</td><td><span class="chip known">agreed</span></td></tr>
+          <tr><td>The programme</td><td>Forward Deployed AI Engineer Accelerator, 13 blueprints.</td><td><span class="chip known">answered</span></td></tr>
+          <tr><td>Who decides on a live-cohort change</td><td>Swati, consulting Ali first when unsure.</td><td><span class="chip known">answered</span></td></tr>
+          <tr><td>Dara's tools</td><td>Six tools, none of the five this needs.</td><td><span class="chip known">answered</span></td></tr>
+          <tr><td>Can Dara edit the course view, or does Swati paste each week?</td><td>Neither. The view only displays, and Dara can't change curriculum. The curriculum is shared, so one saved admin response, or a read-only export of cards and progress, covers every week.</td><td><span class="chip open">proposed</span></td></tr>
+          <tr><td>Is the old module tree still used?</td><td>No, per the course view's own notes.</td><td><span class="chip open">confirm in production</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><span class="cite">Slug lock: componentService.ts:18-30, :67-82, :141-145 (@33fe450)</span></p>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">In order · nothing here is started by Dara</span>Next steps</h2>
+    <ol class="reasons">
+      <li><div><b>Confirm the R0 answer at the meeting.</b><p>Swati states what a slug rename would do and who decides. Then, and only then, the criterion is ticked. <b>Who:</b> Swati, with Ruth.</p></div></li>
+      <li><div><b>Settle the mid-programme test.</b><p>Swati confirms the revised test, or names another, now that "open" means "taking sign-ups". <b>Who:</b> Swati.</p></div></li>
+      <li><div><b>Decide the "new students only" rule.</b><p>Either the platform gains a way to show an edit only to new students, or the rule changes. Either way, each assessment reports what students actually see. <b>Who:</b> Swati and Ali.</p></div></li>
+      <li><div><b>Pick 3–5 real past changes.</b><p>These become the success measure at R5. Week content edits fit phase 1 best. <b>Who:</b> Swati and Ruth.</p></div></li>
+      <li><div><b>Agree the export.</b><p>Who saves the admin course-view response, or the cards-and-progress export, into a dated file, and how often. <b>Who:</b> Swati.</p></div></li>
+      <li><div><b>Check production for old lesson rows.</b><p>Confirm no current cohort has <code>lesson_instances</code> rows. Any found are reported as "older model, not assessed". <b>Who:</b> someone with database access.</p></div></li>
+      <li><div><b>Do one assessment by hand.</b><p>Using the template in section 4 of the scope and the saved export, on one of the past changes. That's the L1 step.</p></div></li>
+      <li><div><b>Later: request read-only tools.</b><p>Only after Swati validates the requirement. That's the L3 step, and nothing has been requested yet.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="callout safe">
+    <h3>What this page does not do</h3>
+    <p>It scopes an assessment. No curriculum was changed, published or snapshotted, no tool was requested, and nothing was sent. The capability stays <code>draft</code> at R0, with its ceiling at R5.</p>
+  </section>
+
+  <section class="block">
+    <details>
+      <summary>Sources for the assessment scope</summary>
+      <div>
+        <p class="small">Platform: <code>ColaberryEnterprise_AI_LeadershipAccelerator</code> @ <code>a284987</code>. Findings from 3 December were checked at <code>33fe450</code> and are marked. Answers come from Swati's and Ali's emails of 3 December. The full scope is <code>docs/capabilities/curriculum_change_impact/ASSESSMENT-SCOPE.md</code>, and the evidence is <code>docs/evidence/curriculum_change_impact/README.md</code>.</p>
+        <ul class="src">
+          <li>services/composer/publishService.ts:36-42, 81, 84 · routes/admin/previewRoutes.ts:20, 30, 65, 75 · services/curriculumVersioningService.ts:55, 93, 130-152</li>
+          <li>models/CurriculumBlueprint.ts · TimelineCard.ts:32, 150-173 · TimelineCardProgress.ts · Enrollment.ts · Cohort.ts · CertReadinessSnapshot.ts</li>
+          <li>services/timeline/timelineGatingService.ts:13-21, 170 · services/certPrep/certReadinessService.ts:289, 296, 321</li>
+          <li>@33fe450: services/timeline/timelineService.ts:158-173, 214-217, 255 · services/batch/batchRolloverService.ts:9-15, 115-123</li>
+          <li>@33fe450: services/components/componentService.ts:18-30, 67-82, 141-145 · routes/admin/acceleratorRoutes.ts:205-206 · frontend/…/AdminCurriculumTab.tsx:7-27</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+</div>
+</div>
 </main>
 
 <script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy'), gapflag: document.getElementById('gapflag') };
+  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy'), gapflag: document.getElementById('gapflag'), impact: document.getElementById('impact') };
 
   function pageFor(id) {
     if (pages[id]) return id;
@@ -1694,6 +1887,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     if (pages.tasks.contains(el)) return 'tasks';
     if (pages.legacy.contains(el)) return 'legacy';
     if (pages.gapflag.contains(el)) return 'gapflag';
+    if (pages.impact.contains(el)) return 'impact';
     return null;
   }
 

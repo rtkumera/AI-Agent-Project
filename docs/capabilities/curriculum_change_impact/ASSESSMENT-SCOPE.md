@@ -63,10 +63,16 @@ The record says "the pieces exist in isolation". This section finds them. **Join
 
 ### The chain from a student to the curriculum
 
-Two curriculum structures run side by side, and the assessment has to check both:
+**Only the Timeline is live.** This was corrected on 2026-12-03. The first version of this scope said the assessment had to check two structures.
 
-- **Timeline (the newer weekly cards).** `curriculum_blueprints` publishes cards into `timeline_cards` (it keeps the IDs in `published_card_ids`). Each card has rows in `timeline_card_progress`, which point to `enrollments`, and each enrollment points to `cohorts`.
-- **Module and lesson tree (the older one).** `program_blueprints` holds `curriculum_modules`, which hold `curriculum_lessons`. Each lesson has rows in `lesson_instances`, which point to `enrollments`, and then to `cohorts`.
+- **Timeline (the live curriculum).** `curriculum_blueprints` publishes cards into `timeline_cards` (it keeps the IDs in `published_card_ids`). Each card has rows in `timeline_card_progress`, which point to `enrollments`, and each enrollment points to `cohorts`. **The assessment is built on this.**
+- **Module and lesson tree (the older one, no longer used).** `program_blueprints` holds `curriculum_modules`, which hold `curriculum_lessons`, with progress in `lesson_instances`. The admin course view says this is "the pre-Timeline authoring model: nothing in the Curriculum Composer writes it". Its old view showed "No curriculum modules found" for every cohort, and two features were dropped because they wrote through "the same dead model" (`frontend/src/pages/admin/AdminCurriculumTab.tsx:7-27` @33fe450d). The assessment doesn't read it. One check remains: confirm in production that no current cohort has `lesson_instances` rows. If any does, they're reported as "older model, not assessed", never silently skipped.
+
+**The human-operable surface: the admin course view.** The Curriculum tab on a cohort's admin page (`AdminCurriculumTab.tsx`) shows "what this cohort is actually taught, week by week". It only displays; nothing on it edits curriculum. It reads two admin-only calls (`routes/admin/acceleratorRoutes.ts:205-206` @33fe450d):
+- `GET /api/admin/accelerator/cohorts/:cohortId/curriculum/timeline` returns the cohort's whole curriculum, every week in one response.
+- `…/curriculum/timeline/:enrollmentId` returns one student's progress.
+
+This is where a person does the assessment by hand today, and it is the input for the by-hand stage (section 5, item 9).
 
 **Every enrolled student sees the same Timeline.** I found this on 2026-12-03, @33fe450d. Timeline cards are global: `cohort_id` is empty, and "every enrolled student sees the same timeline". The feed loads the same global cards for every enrollment. The only filter is that free-preview students see Week 0 alone (`services/timeline/timelineService.ts:158-173, :214-217`). So a published card reaches **every enrolled, paid student in every cohort**, and cohort is never a filter on what they see.
 
@@ -81,11 +87,12 @@ Two curriculum structures run side by side, and the assessment has to check both
 | Q2 | `cohorts` | `start_date`, `status` (`open` / `closed` / `completed`), `curriculum_version`, `program_id` | `models/Cohort.ts:57, :83, :93, :103` | Joinable |
 | Q2 | `enrollments` | `cohort_id`, `status` (`active` / `completed` / `withdrawn` / `suspended`) | `models/Enrollment.ts:158, :217, :331` | Joinable |
 | Q3 | `timeline_card_progress` | `card_id`, `enrollment_id`, `status`, `started_at`, `completed_at` | `models/TimelineCardProgress.ts:51-68, :74` | Joinable |
-| Q3 | `lesson_instances` | `lesson_id`, `enrollment_id`, `status` (`locked` / `available` / `in_progress` / `completed`) | `models/LessonInstance.ts:44-57, :98` | Joinable |
+| Q3 | `lesson_instances` (older model; read only to confirm it's empty for current cohorts) | `lesson_id`, `enrollment_id`, `status` (`locked` / `available` / `in_progress` / `completed`) | `models/LessonInstance.ts:44-57, :98` | Joinable, not live |
+| Q3 | The admin course view (the by-hand surface) | The cohort's whole curriculum, and one student's progress | `routes/admin/acceleratorRoutes.ts:205-206` @33fe450d | Admin-only, view only |
 | Q3 | `timeline_cards` | `week`, `visibility`, `release_date`, `cohort_id` (always empty today), `program_id` | `models/TimelineCard.ts:150, :154-155, :172-173` | Joinable |
 | Q3 | Who sees a card | The feed: global cards for every enrollment, with Week 0 only for the free tier | `services/timeline/timelineService.ts:168-173, :214-217` @33fe450d | Code behaviour |
 | Q4 | `timeline_cards.type` → `curriculum_type_definitions.slug` | `type` | `models/TimelineCard.ts:32` (comment: "FK-by-convention") | **By convention** (see gap G1) |
-| Q4 | Curriculum modules and lessons | `curriculum_modules` → cohort and programme; `curriculum_lessons` → module | `models/CurriculumModule.ts:59, :64`; `models/CurriculumLesson.ts:66` | Joinable |
+| Q4 | Curriculum modules and lessons (older model, no longer written) | `curriculum_modules` → cohort and programme; `curriculum_lessons` → module | `models/CurriculumModule.ts:59, :64`; `models/CurriculumLesson.ts:66`; `AdminCurriculumTab.tsx:11-12` @33fe450d | Joinable, not live |
 | Q5 | Card's own gating rules | `unlock_rules` | `models/TimelineCard.ts:156` | Joinable |
 | Q5 | Section (bucket) gating rules | `program_id`, `bucket`, `rules`, `active` | `models/TimelineSectionRule.ts:41-44, :50` | Joinable |
 | Q5 | The gating engine | `evaluateCardLock()`: a pure function that does no reads or writes, so it can be re-run against a proposed rule set | `services/timeline/timelineGatingService.ts:170` | Computed, never stored (see gap G4) |
@@ -153,3 +160,5 @@ This is a template. Every value is a placeholder, because no real change has bee
 | 6 | **The programme** | The Forward Deployed AI Engineer Accelerator (renamed 2026-11-17). Its 13 blueprints are Week 0 plus 12 course weeks. | **Answered** (G10 resolved) |
 | 7 | **Who decides on a change for a live cohort** | Swati. Ali isn't in the approval path; she consults him first when unsure. | **Answered** |
 | 8 | **Dara's tools** | The agent row is the record: six tools, none of them the five this capability needs (G7). | **Answered** |
+| 9 | **Can Dara edit the admin course view directly, or does Swati paste each week?** | **Dara can't edit it, and wouldn't be allowed to.** The view only displays, Dara holds no tool that reads or writes curriculum, and changing curriculum is outside this capability (section 0). **Swati doesn't need to paste week by week either.** The curriculum is shared by every cohort, and one admin call returns every week, so for the by-hand stage someone with admin access saves that one response, or a read-only export of `timeline_cards` and `timeline_card_progress`, into a dated file. Only progress differs by cohort. Later, Dara could be given read-only access to cards and progress through a tool request (the L3 step), once Swati has validated the requirement. | **Proposed:** Swati to agree who saves the export, and how often |
+| 10 | **Is the older module and lesson tree still in use?** | No, according to the admin course view's own notes (section 2). The assessment covers only the Timeline. | **Answered in code;** confirm in production that no current cohort has `lesson_instances` rows |
