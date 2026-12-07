@@ -156,9 +156,59 @@ This is a template. Every value is a placeholder, because no real change has bee
 | 2 | **Scope:** which changes count? | Phased, starting with edits to a week's content and re-publishing (section 1, "The order the work is built in"). | **Agreed** |
 | 3 | **Mid-programme:** what's the test? | **Swati proposed:** the start date has passed, the status is `open`, and at least one enrollment is active. **But** `open` means "taking sign-ups", so that test would miss the cohorts actually in progress, which are usually `closed` (G11). **Suggested instead:** the start date has passed, the status isn't `completed`, and at least one enrollment is `active`. | **Open:** Swati to confirm the revised test. Answers her question about `closed` versus `completed` |
 | 4 | **Edits to a week's content:** how does an edit reach only new students? | **Swati's rule:** an edit applies to new students, students who completed the old version keep their progress, and a newly added card shows to all students. **What the platform does:** it has no way to show an edit only to new students (G12). Every enrolled student sees the same cards, a re-publish adds the new version for everyone and leaves the old one live, and earlier completions stay on the old card only. | **Open:** the rule and the platform disagree. Swati and Ali to decide whether the platform should support "new students only", or whether the rule changes. Either way, each assessment reports what students will actually see. |
-| 5 | **Success measure at R5** | Compare Dara's work with a reviewer's judgment. **Agreed on 2026-12-04:** the first things tested are Swati's three single tasks: (1) check the Week 4 cards for wrong or broken videos and links, course content only; (2) check one quiz against its week's lessons; (3) turn one issue note into a draft to-do for Basecamp's "Curriculum — Issues" list, which Swati checks and posts herself. | **Agreed;** testing waits until it is decided who has access to Dara. Ruth's login is refused ("This agent is not in your reporting chain"), so only Swati, as Dara's manager, or a super admin can message her today |
+| 5 | **Success measure at R5** | Compare Dara's work with a reviewer's judgment. **Agreed on 2026-12-04:** the first things tested are Swati's three single tasks: (1) check the Week 4 cards for wrong or broken videos and links, course content only; (2) check one quiz against its week's lessons; (3) turn one issue note into a draft to-do for Basecamp's "Curriculum — Issues" list, which Swati checks and posts herself. | **Agreed;** testing waits until it is decided who has access to Dara. Ruth's login is refused ("This agent is not in your reporting chain"), so only Swati, as Dara's manager, or a super admin can message her today. The three tasks are written out in section 6 |
 | 6 | **The programme** | The Forward Deployed AI Engineer Accelerator (renamed 2026-11-17). Its 13 blueprints are Week 0 plus 12 course weeks. | **Answered** (G10 resolved) |
 | 7 | **Who decides on a change for a live cohort** | Swati. Ali isn't in the approval path; she consults him first when unsure. | **Answered** |
 | 8 | **Dara's tools** | The agent row is the record: six tools, none of them the five this capability needs (G7). | **Answered** |
 | 9 | **Can Dara edit the admin course view directly, or does Swati paste each week?** | **Dara can't edit it, and wouldn't be allowed to.** The view only displays, Dara holds no tool that reads or writes curriculum, and changing curriculum is outside this capability (section 0). **Swati doesn't need to paste week by week either.** The curriculum is shared by every cohort, and one admin call returns every week, so for the by-hand stage someone with admin access saves that one response, or a read-only export of `timeline_cards` and `timeline_card_progress`, into a dated file. Only progress differs by cohort. Later, Dara could be given read-only access to cards and progress through a tool request (the L3 step), once Swati has validated the requirement. | **Proposed:** Swati to agree who saves the export, and how often |
 | 10 | **Is the older module and lesson tree still in use?** | No, according to the admin course view's own notes (section 2). The assessment covers only the Timeline. | **Answered in code;** confirm in production that no current cohort has `lesson_instances` rows |
+
+---
+
+## 6. The three single tasks to test first
+
+Agreed by Swati and Ruth on 2026-12-04. Swati wrote the tasks. Each one is tested **only after it is decided who has access to Dara** (section 5, item 5). In every task Dara only reads and drafts. She changes nothing, and a person checks the output.
+
+**How Dara works when someone messages her** (checked @33fe450d). Each message gets one AI reply, and the platform gives that reply **no tools**, so Dara can't run any of her six tools from the chat. A message can be at most 4,000 characters, and a reply at most about 350 words (500 tokens). She remembers the last 20 messages (`services/agentManagerConversationService.ts:63-64, :503-512`; `schemas/agentManagerConversationSchema.ts`).
+
+### Task 1: check one week's cards for wrong or broken videos and links
+
+| | |
+|---|---|
+| **Input** | One week of the course: its card list as it appears in the admin, read only |
+| **Output** | A short list of every video or link that doesn't load, is in the wrong language, belongs to a different week, or still points to an old platform. For each one: the card title, what's wrong, and the link. Or "No problems found." |
+| **Judgment** | Does this video or link work, and does it belong here? |
+| **Why first** | It's the easiest to check, because a link either works or it doesn't. That lets us show Dara is reliable before giving her harder tasks. |
+| **Real examples it should have caught** | A Tamil-language prompt engineering video in the Week 4 Reflection Learn list, and the old Skilljar links that had to move to Claude Academy |
+
+**What the platform can do today.** Dara's video health tool (`monitor_curriculum_video_health`) covers only part of this:
+- **It checks YouTube links only**, through the YouTube Data API, for videos that are private, deleted or can't be embedded. Any other link is skipped, so **Skilljar links are never checked** (`services/curriculumHealth/videoLinkHealthService.ts:438`).
+- **It doesn't check language or week.** By its own notes, it also can't tell when a video still plays but its content has changed (`videoLinkHealthService.ts:1-69`).
+- **It runs on a timer, not from the chat.** It's **off by default in production** (`CURRICULUM_VIDEO_HEALTH_ENABLED`; `services/schedulerService.ts:3046-3071`; `capabilities/curriculum.json:491`). When it finds a broken video it raises an alert. It never edits a card.
+
+**So the task splits in two:**
+- **"Doesn't load"** can be shown by the tool, for YouTube only, if it's switched on.
+- **Wrong language, wrong week and old platform** are judgments about a pasted card list. Dara can spot a `skilljar.com` link, or a title from another week, in text. She can't open a video, so she would catch the Tamil video only if its title or description shows the language.
+
+### Task 2: check one quiz against its week's lessons
+
+| | |
+|---|---|
+| **Input** | One quiz (questions, options and the marked answer), plus that week's lesson content |
+| **Output** | A list of questions where the marked answer is wrong, more than one answer is right, or the topic isn't taught that week. For each one: the question, the problem in one sentence, and a suggested fix. Or "No problems found." |
+| **Judgment** | Is the marked answer correct, and is it taught in this week? |
+| **Real example** | The Week 5 Evaluation quiz asks "Which command is used to start an MCP server?" and marks "mcp_server start" as correct. That isn't a real command. Problems like this are hard to fix after launch, because the admin can't edit a single question, so catching them early matters. |
+
+**What the platform can do today.** None of Dara's tools reads quizzes or lessons, so the quiz and the lesson text have to be pasted in. A whole quiz plus a week of lessons usually won't fit in 4,000 characters, and a long list of problems could run past the reply limit. **Send one question, or a few, per message**, with only the lesson section each one relates to. Dara judges correctness from general knowledge, so a reviewer still checks each finding. Doing a whole quiz at once would need a read-only tool later (the L3 step), and nothing has been requested.
+
+### Task 3: turn one issue note into a Basecamp to-do draft
+
+| | |
+|---|---|
+| **Input** | Swati's rough note about one problem: a few lines, sometimes with a description of a screenshot |
+| **Output** | A to-do title and a details comment, in the format used in the "Curriculum — Issues" list. **Title:** area + tag + short description, e.g. "Content · [Fix] Week 5 Evaluation quiz: wrong answer for 'start an MCP server'". Areas: Video, Uploads, Content, Academy. Tags: [Bug], [Fix], [Decision], [Fixed]. **Comment:** Problem; Where (week / card / page); When reported; and "Done means" (what fixed looks like). |
+| **Judgment** | Which area and tag does this belong to? |
+| **Boundary** | Dara only drafts. Swati checks the draft and posts it herself. |
+| **Why** | Writing up 16 to-dos in one week took longer than finding the problems. |
+
+**What the platform can do today.** This one fits the chat well: a short note in, a title and comment out, with no tools needed. I found no code in the platform backend that posts to Basecamp, so "Dara drafts, Swati posts" matches what's possible. **Each message should include the areas, tags and format**, because nothing in Dara's setup tells her about them. It should also include the date the problem was reported. If the date is missing, Dara should write "not given" rather than invent one.
