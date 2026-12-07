@@ -355,16 +355,17 @@
       "criteria": [
         {
           "text": "Swati states what a slug rename would do to student progress and who decides on a change.",
-          "passed": false
+          "passed": true
         }
       ],
       "files_touched": [
         "docs/capabilities/curriculum_change_impact/ASSESSMENT-SCOPE.md",
-        "docs/evidence/curriculum_change_impact/README.md"
+        "docs/evidence/curriculum_change_impact/README.md",
+        "dara-discovery-guide.html"
       ],
       "tests_added": [],
-      "notes": "Scoping only, approved by Ali: questions (Q1-Q9), records with file:line (section 2), gaps (G1-G10). Criterion left unticked: only Swati can state what a slug rename does and who decides. Nothing built, nothing applied, capability stays draft at R0 with R5 ceiling.",
-      "updated_at": "2026-11-20T00:00:00Z",
+      "notes": "Scoping only, approved by Ali: questions (Q1-Q9), records with file:line (section 2), gaps (G1-G12). Criterion met: Swati stated it in writing (email, 2026-12-03) and again unprompted in her meeting with Ruth (2026-12-04): 'a rename should change only the label (display name), never the slug or the id itself'. A slug change would cut student progress off from the type; the platform already prevents it (componentService.ts:18-30, :67-82, :141-145 @33fe450d). Swati decides; Ali is not in the approval path. Also agreed 2026-12-04: the three single tasks (Week 4 video/link check, quiz-vs-lessons check, issue note to Basecamp to-do draft) are what will be tested, only after it is decided who has access to Dara. Nothing built, nothing applied, capability stays draft at R0 with R5 ceiling.",
+      "updated_at": "2026-12-06T00:00:00Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

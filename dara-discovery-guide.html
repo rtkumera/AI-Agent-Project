@@ -419,7 +419,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt>Asks</dt><dd>Before a curriculum change reaches a cohort already mid-programme, what must an assessment answer, which records answer it, and what can't be seen?</dd>
           <dt class="first">Finds</dt><dd class="first">Nine questions, built in three phases, starting with edits to a week's content and re-publishing. Every enrolled student sees the same Timeline, so a re-publish shows both versions to everyone, and nothing shows an edit only to new students. A slug can't be renamed. A mid-programme cohort is usually "closed", not "open".</dd>
           <dt>Key numbers</dt><dd>Ceiling R5, and Swati decides. Dara holds 0 of the 5 tools it needs. 12 gaps, 2 of them now resolved.</dd>
-          <dt>Leads to</dt><dd>Confirm the R0 answer at the meeting, settle the mid-programme test and the "new students only" rule, agree who saves the export, and pick 3–5 past changes to measure against.</dd>
+          <dt>Leads to</dt><dd>The R0 criterion is met (Swati, 4 December). Next: decide who has access to Dara, then test Swati's three single tasks; settle the mid-programme test and the "new students only" rule; agree who saves the export.</dd>
         </dl>
       </article>
 
@@ -1818,9 +1818,9 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
       <table>
         <thead><tr><th>Question</th><th>Answer</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>The R0 question: what would a slug rename do, and who decides?</td><td>It would cut progress off from the type, so it must never happen, and it can't: the slug isn't an editable field, on edit or restore. Swati decides.</td><td><span class="chip open">confirm at meeting</span></td></tr>
+          <tr><td>The R0 question: what would a slug rename do, and who decides?</td><td>It would cut progress off from the type, so it must never happen, and it can't: the slug isn't an editable field, on edit or restore. Swati decides. On 4 December she said it again, unprompted: "a rename should change only the label (display name), never the slug or the id itself."</td><td><span class="chip known">met · ticked</span></td></tr>
           <tr><td>Which changes count</td><td>Phased, starting with week content edits and re-publishing.</td><td><span class="chip known">agreed</span></td></tr>
-          <tr><td>Success measure at R5</td><td>Compare Dara's assessment with a reviewer's on 3–5 real past changes.</td><td><span class="chip known">agreed</span></td></tr>
+          <tr><td>What gets tested first</td><td>Swati's three single tasks: the Week 4 video and link check, one quiz against its week's lessons, and one issue note turned into a Basecamp to-do draft. Dara's work is compared with a reviewer's.</td><td><span class="chip open">waits on access</span></td></tr>
           <tr><td>The programme</td><td>Forward Deployed AI Engineer Accelerator, 13 blueprints.</td><td><span class="chip known">answered</span></td></tr>
           <tr><td>Who decides on a live-cohort change</td><td>Swati, consulting Ali first when unsure.</td><td><span class="chip known">answered</span></td></tr>
           <tr><td>Dara's tools</td><td>Six tools, none of the five this needs.</td><td><span class="chip known">answered</span></td></tr>
@@ -1835,13 +1835,13 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
   <section class="block">
     <h2><span class="req">In order · nothing here is started by Dara</span>Next steps</h2>
     <ol class="reasons">
-      <li><div><b>Confirm the R0 answer at the meeting.</b><p>Swati states what a slug rename would do and who decides. Then, and only then, the criterion is ticked. <b>Who:</b> Swati, with Ruth.</p></div></li>
+      <li><div><b>Decide who has access to Dara.</b><p>Ruth's login is refused with "This agent is not in your reporting chain": only Dara's manager (Swati) or a super admin can message her. The R0 criterion was met on 4 December. <b>Who:</b> Swati and Ali.</p></div></li>
       <li><div><b>Settle the mid-programme test.</b><p>Swati confirms the revised test, or names another, now that "open" means "taking sign-ups". <b>Who:</b> Swati.</p></div></li>
       <li><div><b>Decide the "new students only" rule.</b><p>Either the platform gains a way to show an edit only to new students, or the rule changes. Either way, each assessment reports what students actually see. <b>Who:</b> Swati and Ali.</p></div></li>
-      <li><div><b>Pick 3–5 real past changes.</b><p>These become the success measure at R5. Week content edits fit phase 1 best. <b>Who:</b> Swati and Ruth.</p></div></li>
+      <li><div><b>Test the three single tasks.</b><p>Agreed on 4 December, once access is settled. From the chat Dara has no tools, a 4,000-character message limit and a reply of about 350 words, so the quiz check goes one question at a time. <b>Who:</b> whoever gets access, with Swati reviewing.</p></div></li>
       <li><div><b>Agree the export.</b><p>Who saves the admin course-view response, or the cards-and-progress export, into a dated file, and how often. <b>Who:</b> Swati.</p></div></li>
       <li><div><b>Check production for old lesson rows.</b><p>Confirm no current cohort has <code>lesson_instances</code> rows. Any found are reported as "older model, not assessed". <b>Who:</b> someone with database access.</p></div></li>
-      <li><div><b>Do one assessment by hand.</b><p>Using the template in section 4 of the scope and the saved export, on one of the past changes. That's the L1 step.</p></div></li>
+      <li><div><b>Do one assessment by hand.</b><p>Using the template in section 4 of the scope and the saved export, on one real change. That's the L1 step.</p></div></li>
       <li><div><b>Later: request read-only tools.</b><p>Only after Swati validates the requirement. That's the L3 step, and nothing has been requested yet.</p></div></li>
     </ol>
   </section>

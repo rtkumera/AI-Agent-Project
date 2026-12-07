@@ -18,7 +18,7 @@ Every platform reference below points at code in `ColaberryEnterprise_AI_Leaders
 
 > Swati states what a slug rename would do to student progress and who decides on a change.
 
-**Not met, and not ticked.** Only Swati can meet it. The scope gives her what she needs to answer: Q4, G1 (`models/TimelineCard.ts:32`, where the type slug is a foreign key by convention only), Q9, and open question 1 in section 5. `.colaberry/progress.json` leaves it `passed: false`.
+**Met, and ticked on 2026-12-06** (see the update below). Only Swati could meet it. The scope gives her what she needs to answer: Q4, G1 (`models/TimelineCard.ts:32`, where the type slug is a foreign key by convention only), Q9, and open question 1 in section 5.
 
 ## Update, 2026-12-03
 
@@ -38,3 +38,11 @@ Two findings change the scope:
 - Nothing was sent to anyone.
 - No platform code was run. The platform was read only.
 - No figure in the document is a real count. Section 4 is a template with placeholders, because no live data was read (G8).
+
+## Update, 2026-12-06: criterion met
+
+Swati met the acceptance criterion twice: in writing on 2026-12-03, and unprompted in her meeting with Ruth on 2026-12-04, where she said that "a rename should change only the label (display name), never the slug or the id itself". She decides on a change, and Ali isn't in the approval path. The code already enforces the rule (`services/components/componentService.ts:18-30, :67-82, :141-145` @33fe450d). `.colaberry/progress.json` now has the criterion `passed: true`.
+
+Also agreed at the meeting: Swati's three single tasks are what will be tested first. Testing waits until it is decided who has access to Dara, because Ruth's login is refused with "This agent is not in your reporting chain".
+
+The capability itself is unchanged: still `draft` at `autonomy:R0`, with its ceiling at `autonomy:R5`.
