@@ -4,11 +4,11 @@
   "totals": {
     "stories_total": 53,
     "stories_verified": 7,
-    "stories_submitted": 0,
-    "stories_in_progress": 46,
+    "stories_submitted": 1,
+    "stories_in_progress": 45,
     "stories_not_started": 0,
     "criteria_total": 84,
-    "criteria_passed": 24,
+    "criteria_passed": 25,
     "points_awarded": 124
   },
   "stories": [
@@ -367,17 +367,15 @@
       "notes": "Scoping only, approved by Ali: questions (Q1-Q9), records with file:line (section 2), gaps (G1-G12). Criterion met: Swati stated it in writing (email, 2026-12-03) and again unprompted in her meeting with Ruth (2026-12-04): 'a rename should change only the label (display name), never the slug or the id itself'. A slug change would cut student progress off from the type; the platform already prevents it (componentService.ts:18-30, :67-82, :141-145 @33fe450d). Swati decides; Ali is not in the approval path. Also agreed 2026-12-04: the three single tasks (Week 4 video/link check, quiz-vs-lessons check, issue note to Basecamp to-do draft) are what will be tested, only after it is decided who has access to Dara. Nothing built, nothing applied, capability stays draft at R0 with R5 ceiling.",
       "updated_at": "2026-12-06T00:00:00Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "submitted",
+        "criteria_passed": 1,
         "criteria_total": 1,
         "verified_at": null,
         "commit_sha": null,
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": [
-          "Swati states what a slug rename would do to student progress and who decides on a change."
-        ]
+        "outstanding": []
       }
     },
     {

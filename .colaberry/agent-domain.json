@@ -1477,8 +1477,8 @@
       "stories": 53,
       "checked": 53,
       "verified": 7,
-      "awaiting_criteria": 46,
-      "outstanding_criteria": 60
+      "awaiting_criteria": 45,
+      "outstanding_criteria": 59
     },
     "stories": [
       {
@@ -1689,17 +1689,14 @@
         "story_id": "curriculum.CAP.curriculum_change_impact_on_live_cohorts",
         "title": "Impact assessment before a curriculum change reaches a cohort already mid-programme",
         "status": "in_progress",
-        "verification_state": "in_progress",
+        "verification_state": "submitted",
         "verified": false,
-        "criteria_passed": 0,
+        "criteria_passed": 1,
         "criteria_total": 1,
         "reasons": [
-          "None of the 1 acceptance criteria are marked as passing yet.",
           "No commit in the repo names curriculum.CAP.curriculum_change_impact_on_live_cohorts and changes a file. Commit your work with a `Story: curriculum.CAP.curriculum_change_impact_on_live_cohorts` trailer (or curriculum.CAP.curriculum_change_impact_on_live_cohorts in the subject line) and push."
         ],
-        "outstanding": [
-          "Swati states what a slug rename would do to student progress and who decides on a change."
-        ],
+        "outstanding": [],
         "commit_sha": null
       },
       {
