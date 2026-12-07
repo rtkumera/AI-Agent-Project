@@ -19,7 +19,7 @@ All 28 file:line references in the record were checked one by one against the pl
 
 > Swati can state, unprompted, what makes a day produce a flag and what makes it produce nothing.
 
-**Not met, and not ticked.** Only Swati can meet it. §7 lists what a complete answer covers. `.colaberry/progress.json` leaves it `passed: false`.
+**Met on 2026-12-07, and ticked.** Swati stated the rule in her own words, unprompted, by email. Her statement covers the triggers, the silent cases, how the average is worked out and who closes the task. She also gave the blueprint scoring formula, which was checked against `services/composer/validationEngine.ts:74-108` at `a284987c`. Record §10 sets her statement beside the code. `.colaberry/progress.json` has it `passed: true`. Her four requests for what a flag should show are listed for Ali in §10.
 
 ## Found while recording
 

@@ -3,7 +3,7 @@
 **Capability:** `curriculum.daily_curriculum_gap_flagging` · **Agent:** Dara (curriculum) · **Accountable human:** Swati Raman
 **Release:** `autonomy:R0`. The R0 behaviour is to record the rule, its two thresholds, the dedup key, and the fact that only a human closes the task.
 **Status:** the code is implemented and inherited. The requirement is still `draft`. **Ceiling:** `autonomy:R6`.
-**Written:** 2026-11-20, from the platform at commit `a284987c`. **Updated:** 2026-12-03, with Swati's and Ali's replies (section 8). The record was rechecked against the latest platform commit, `33fe450d`. The behaviour is unchanged, and the lines that moved are listed in section 9.
+**Written:** 2026-11-20, from the platform at commit `a284987c`. **Updated:** 2026-12-03, with Swati's and Ali's replies (section 8). The record was rechecked against the latest platform commit, `33fe450d`. The behaviour is unchanged, and the lines that moved are listed in section 9. **Updated:** 2026-12-07, with Swati's statement of the rule. The R0 criterion is met (section 10).
 
 Code paths below are relative to `ColaberryEnterprise_AI_LeadershipAccelerator/backend/src/`. Paths that start with `docs/` are relative to `ColaberryEnterprise_AI_LeadershipAccelerator/`. Line numbers in sections 1–7 are for `a284987c`. This record describes what the code does. Where the story or the charter says something different, section 6 lists the difference, and section 8 says what was decided.
 
@@ -114,7 +114,7 @@ This has to come from Swati, not from this document. A complete answer covers:
 - that the average is school-wide and counts unscored blueprints as 0
 - that only a human closes the task, and that a closed task comes back the next day if nothing changed
 
-**Still unticked.** Swati's reply shows she knows the rule, but the criterion is that she states it unprompted, so it's ticked only after she does. Her review meeting with Ruth is the natural place to do that.
+**Met on 2026-12-07.** Swati stated the rule in her own words, unprompted, by email. Her statement covers all four points above, and section 10 sets it beside the code.
 
 ## 8. Decisions from Swati's and Ali's replies (2026-12-03)
 
@@ -178,3 +178,41 @@ Unchanged lines:
 - the free-text status, `WorkforceTask.ts:26`
 - the allow-list, `agentPermissionService.ts:91`
 - the inner gate, `workforceAgentRuntime.ts:69`
+
+## 10. Swati states the rule (2026-12-07): the R0 criterion is met
+
+Swati replied by email on 2026-12-07, unprompted. She stated the rule in her own words, then confirmed that Ruth's four-point summary is right and asked for the criterion to be ticked. `.colaberry/progress.json` now has it `passed: true`.
+
+### Her statement, set beside the code
+
+| §7 point | What Swati said | Matches the code? |
+|---|---|---|
+| The two triggers | No blueprints at all, or a school-wide average above 0 and below 65 | Yes, `directors.ts:52-53` |
+| The silent cases | An average of 65 or more (exactly 65 is silent), an average of exactly 0, the same flag already open, or the switch off. A good average can hide one weak week: nine blueprints at 90 and one at 20 average 83, so nothing is raised. | Yes, §2 and §3. Her arithmetic is right (830 ÷ 10 = 83). |
+| How the average works | It's school-wide, and unscored blueprints count as 0, so three at 90 and two unscored average 54 and raise a flag | Yes, `schoolSignals.ts:105`, `CurriculumBlueprint.ts:133`. 270 ÷ 5 = 54. |
+| Who closes it | Dara only creates the task, and a person closes it. If it's closed without a fix, the flag returns the next day. | Yes, §4 and §5 |
+
+**How a blueprint is scored.** Swati described something this record didn't yet cover, which shows she wasn't reciting it. I checked it against the platform at `a284987c` (`services/composer/validationEngine.ts:74-108`), and it's right:
+- There are 10 checks: dependencies (lesson order), completion or capstone, competency coverage, architect domains, evidence (at least two pieces of student work), GitHub work, portfolio, difficulty mix, workload, and no over-repeated activities.
+- `quality = max(0, round(passed ÷ 10 × 100 − hard fails × 8))`.
+- Two details she didn't mention. A check that ends at **warn** neither adds nor subtracts. Only four checks can **hard-fail**: dependencies, completion, evidence and competency coverage (below 50%). The other six can only pass or warn.
+- Because of the floor at 0, a blueprint that was scored can still score 0, so "every one scored 0" is a real case, as she said.
+- The score is written when the Composer assesses a blueprint (`services/composer/blueprintService.ts:124, :207, :228`).
+
+**One correction, about a typo closing a task.** Swati said a typo counts as "closed". In the database that's true, because the field is free text. But the only route that changes status refuses unknown values (§4, `workforceService.ts:189-191` at `33fe450d`), so today a typo closes a task only through a direct database write. Fix (c) closes that gap.
+
+### What Swati needs when a flag is raised: for Ali, and a later rung
+
+These don't hold up the R0 tick. Swati asked for them to go on Ali's list.
+
+| # | Swati's request | How it relates to section 8 | Status |
+|---|---|---|---|
+| 1 | **Name the weak blueprints.** List each blueprint below 65 with its week or programme, its score, and the checks it failed, e.g. "no capstone card", "only one piece of student work" | Extends item (b). The failed checks are already stored per blueprint as `checks[].label` and `detail` (`validationEngine.ts:71-72`). | **New detail**, for Ali |
+| 2 | **Flag a single weak week.** Raise a flag for any one blueprint below 65, not only when the average is low | **New.** It changes the rule from one school-wide average to a per-blueprint test, and the dedup key would need to name the blueprint. | **New**, for Ali |
+| 3 | **Unscored blueprints.** Leave them out of the average, and raise a separate "not scored yet" flag that lists them | Same as fix (a), plus the list of unscored blueprints in the flag | Agreed; the list is the new part |
+| 4 | **Fixed status list**, so a typo can't close a task | Same as fix (c) | Agreed; Ali is filing it |
+
+The open items in section 8 are still open:
+1. Who owns the "nothing scored" flag. Swati's request 3 doesn't name an owner.
+2. Which screen closes a task.
+3. Story changes at the source.

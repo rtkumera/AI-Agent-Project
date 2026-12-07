@@ -553,16 +553,17 @@
       "criteria": [
         {
           "text": "Swati can state, unprompted, what makes a day produce a flag and what makes it produce nothing.",
-          "passed": false
+          "passed": true
         }
       ],
       "files_touched": [
         "docs/capabilities/daily_curriculum_gap_flagging/R0-RULE-RECORD.md",
-        "docs/evidence/daily_curriculum_gap_flagging/README.md"
+        "docs/evidence/daily_curriculum_gap_flagging/README.md",
+        "dara-discovery-guide.html"
       ],
       "tests_added": [],
-      "notes": "R0 record written: rule (directors.ts:52-53), two thresholds (0 blueprints; avg quality >0 and <65, school-wide, unscored counts as 0), dedup on source_rec_key over four open statuses, human-only close. Six code-vs-story differences listed in section 6, incl. two on-switches (Dara row + WorkforceCurriculumDirector row) and avg exactly 0 producing no flag. Criterion left unticked: only Swati can state the rule.",
-      "updated_at": "2026-11-20T00:00:00Z",
+      "notes": "R0 record written: rule (directors.ts:52-53), two thresholds (0 blueprints; avg quality >0 and <65, school-wide, unscored counts as 0), dedup on source_rec_key over four open statuses, human-only close. Six code-vs-story differences listed in section 6, incl. two on-switches (Dara row + WorkforceCurriculumDirector row) and avg exactly 0 producing no flag. Criterion met (record section 10): Swati stated the rule in her own words in an unprompted email (2026-12-07): what raises a flag, what stays silent (65 or more, exactly 0, already open, switch off), how the average is worked out (10 Composer checks, +10 per pass, -8 per hard fail, unscored = 0, school-wide), and that a person closes the task and an unfixed close returns next day. Her scoring account goes beyond the record and matches validationEngine.ts:74-108 @a284987c. She confirmed all four points of Ruth's summary. Her four requests for when a flag is raised are listed for Ali in section 10; two are new (flag any single blueprint below 65; list failed checks per blueprint). Open items 1-3 of section 8 still open.",
+      "updated_at": "2026-12-07T00:00:00Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

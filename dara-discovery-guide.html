@@ -286,6 +286,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
       <button class="tab" role="tab" id="tab-legacy" aria-controls="legacy" aria-selected="false"><span class="n">6</span>Legacy migration plan</button>
       <button class="tab" role="tab" id="tab-gapflag" aria-controls="gapflag" aria-selected="false"><span class="n">7</span>R0: Daily gap flag</button>
       <button class="tab" role="tab" id="tab-impact" aria-controls="impact" aria-selected="false"><span class="n">8</span>Assessment scope</button>
+      <button class="tab" role="tab" id="tab-comments" aria-controls="comments" aria-selected="false"><span class="n">9</span>Card comments plan</button>
     </div>
   </nav>
 </header>
@@ -296,14 +297,14 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
 <div class="wrap">
 
   <section class="block">
-    <div class="eyebrow">Overview · six reports and two capability pages on one page</div>
+    <div class="eyebrow">Overview · six reports, two capability pages and a workflow plan on one page</div>
     <div class="answer">
       <div class="eyebrow">The short version</div>
       <div class="verdict">Dara is <em>already running</em>, and <s>none</s> of what she does has been approved by the person accountable for her.</div>
       <p>Across six reports, the same picture keeps coming back. Dara is one tool-using AI employee that answers students, opens handoff tickets, writes Basecamp to-dos and runs daily scans. Ali, the DRI, authorized all of it. Swati Raman, her accountable manager, hasn't yet approved a single capability, autonomy level or duty, and a timer, not a person, closed every approval request on record. Every report ends at the same next step: read what production actually holds, then ask Swati.</p>
     </div>
     <div class="howto">
-      <div><b>What this page is</b>A one-page summary of reports 1–6 and the capability pages 7–8: what each asks, what it found, and what it leads to.</div>
+      <div><b>What this page is</b>A one-page summary of reports 1–6, the capability pages 7–8 and the workflow plan on page 9: what each asks, what it found, and what it leads to.</div>
       <div><b>How the six fit together</b>What Dara is (1), what she's made of (2), whose work she takes on (3), how to ask her manager (4), what to test first (5), and how to retire the agents she replaces (6).</div>
       <div><b>How to use it</b><span>Read this page first, then open any report from its card for the detail and the <a class="term" href="#g-citation">file:line citations</a>.</span></div>
     </div>
@@ -409,7 +410,7 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt>Asks</dt><dd>Dara already flags a curriculum gap for Swati every morning. Exactly what makes a day produce a flag, and what makes it produce nothing?</dd>
           <dt class="first">Finds</dt><dd class="first">Two triggers: no blueprints at all, or a school-wide average quality above 0 and below 65. Dara writes at most one task, skips it if the same flag is already open, and never closes it. The code differs from the story in six places, including two on-switches and a worst case that stays silent.</dd>
           <dt>Key numbers</dt><dd>Runs at 06:10 Chicago time with no LLM call. Starts at R0, ceiling R6. Not human-reserved.</dd>
-          <dt>Leads to</dt><dd>On 3 December Swati and Ali decided. The silent worst case is a defect, and Ali is filing a fix, along with a fixed list of statuses and a corrected comment. The school-wide average is accepted for R0. Still open: who owns the new "nothing scored" flag, and which screen closes a task. The acceptance criterion isn't ticked until Swati states the rule unprompted.</dd>
+          <dt>Leads to</dt><dd>On 3 December Swati and Ali decided. The silent worst case is a defect, and Ali is filing a fix, along with a fixed list of statuses and a corrected comment. The school-wide average is accepted for R0. Still open: who owns the new "nothing scored" flag, and which screen closes a task. On 7 December Swati stated the rule unprompted, so the acceptance criterion is ticked. Her four requests for what a flag should show go to Ali.</dd>
         </dl>
       </article>
 
@@ -420,6 +421,16 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
           <dt class="first">Finds</dt><dd class="first">Nine questions, built in three phases, starting with edits to a week's content and re-publishing. Every enrolled student sees the same Timeline, so a re-publish shows both versions to everyone, and nothing shows an edit only to new students. A slug can't be renamed. A mid-programme cohort is usually "closed", not "open".</dd>
           <dt>Key numbers</dt><dd>Ceiling R5, and Swati decides. Dara holds 0 of the 5 tools it needs. 12 gaps, 2 of them now resolved.</dd>
           <dt>Leads to</dt><dd>The R0 criterion is met (Swati, 4 December). Next: decide who has access to Dara, then test Swati's three single tasks; settle the mid-programme test and the "new students only" rule; agree who saves the export.</dd>
+        </dl>
+      </article>
+
+      <article class="el s-page">
+        <div class="el-head"><span class="idx">9</span><h3>Card comments plan</h3><a class="go" href="#comments">Open page 9 →</a></div>
+        <dl>
+          <dt>Asks</dt><dd>Students comment on cards, but no one on staff sees the comments. How would Dara sort them into a daily report?</dd>
+          <dt class="first">Finds</dt><dd class="first">The platform has no staff view, status or alert for comments: only two student-portal routes. The plan reuses the inbox-triage shape: a daily export, seven fields per comment, repeats grouped, and anything blocking a student or under 75% confidence sent to a person.</dd>
+          <dt>Key numbers</dt><dd>0 staff screens. 7 fields out per comment. 1 report a day for Swati.</dd>
+          <dt>Leads to</dt><dd>Swati approves the plan, someone sets up a daily export without student names, and one real day is run by hand, starting with the Week 3 "no video" case.</dd>
         </dl>
       </article>
 
@@ -1649,7 +1660,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
   </section>
 
   <section class="block">
-    <h2><span class="req">Only Swati can meet it · not ticked</span>The R0 acceptance criterion</h2>
+    <h2><span class="req">Met on 7 December · ticked</span>The R0 acceptance criterion</h2>
     <div class="answer">
       <div class="verdict">"Swati can state, <em>unprompted</em>, what makes a day produce a flag and what makes it produce nothing."</div>
       <p>A complete answer covers four things:</p>
@@ -1659,8 +1670,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
         <li>that the average is school-wide, and unscored blueprints count as 0</li>
         <li>that only a person closes the task, and a closed task comes back the next day if nothing changed</li>
       </ul>
-      <p class="small">It's left <code>passed: false</code> in <code>.colaberry/progress.json</code>. Swati's reply shows she knows the rule, but the criterion asks her to state it unprompted, so it's ticked only after she does. Her meeting with Ruth is the natural place. Later steps for this capability are separate stories: L1 doing it by hand with a run log, L2 doing it in the app, L3 a tool request, and L4 the agent doing it while a person watches.</p>
-    </div>
+      <p class=<p class="small">It's now <code>passed: true</code> in <code>.colaberry/progress.json</code>. On 7 December Swati sent an unprompted email that states all four parts in her own words. She also explained how each blueprint is scored: 10 checks, 10 points for each pass, and 8 points off for each hard fail. That matches the code. She asked for four things a flag should show: the weak blueprints and the checks they failed, a flag for any single blueprint below 65, a separate "not scored yet" flag, and a fixed status list. They're listed for Ali and a later rung in section 10 of the record. Later steps for this capability are separate stories: L1 doing it by hand with a run log, L2 doing it in the app, L3 a tool request, and L4 the agent doing it while a person watches.</p>v>
   </section>
 
   <section class="callout safe">
@@ -1880,12 +1890,142 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
 
 </div>
 </div>
+
+<div class="page" id="comments" role="tabpanel" aria-labelledby="tab-comments" hidden>
+<div class="wrap">
+
+  <section class="block">
+    <div class="eyebrow">Workflow plan · <code>dara-card-workflow-plan.md</code> · checked against the platform @ <code>33fe450</code></div>
+    <div class="answer">
+      <div class="eyebrow">The problem · comments on curriculum cards</div>
+      <div class="verdict">Students can comment on any Timeline card, but <em>no one on staff ever sees those comments</em>. This plan has Dara sort them every day and send Swati a short report. Dara only sorts and reports; people decide and fix.</div>
+      <p>Two students wrote "no video" on a Week 3 card and nobody noticed. Today the only way to find comments like that is to open cards one by one. The plan uses the same four stages as Ruth's inbox-triage tool: read a folder, turn each item into structured fields, run across the whole folder, and send anything uncertain or serious to a person. <b>It's a plan only.</b> No code exists, nothing on the platform changes, and Swati hasn't approved it yet.</p>
+    </div>
+    <div class="howto">
+      <div><b>What this page asks</b>How would a daily comment review work, from the raw comments to a report Swati can act on?</div>
+      <div><b>Why it matters to you</b><span>It turns comments nobody reads into a daily list of what's blocking students, grouped by week and card.</span></div>
+      <div><b>How to read it</b><span>Start with what the platform shows today, then the four stages, then the open questions at the bottom.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">From the plan and the code</span>The plan in numbers</h2>
+    <div class="figs six">
+      <div class="fig unknown"><div class="fig-num">0</div><div class="fig-label">staff screens for comments</div><p>Comments have only two routes, both in the student portal. There's no admin view, no status and no alert. <span class="cite">participantRoutes.ts:1325-1326 (@33fe450)</span></p></div>
+      <div class="fig"><div class="fig-num">4</div><div class="fig-label">fields stored per comment</div><p>The card, the student's enrollment, the text and the time. Nothing else. <span class="cite">TimelineCardComment.ts:27-35</span></p></div>
+      <div class="fig known"><div class="fig-num">4</div><div class="fig-label">stages</div><p>Input, structured fields, run the whole folder, and the quality bar.</p></div>
+      <div class="fig known"><div class="fig-num">7</div><div class="fig-label">fields out per comment</div><p>Card, issue type, blocks the student, summary, suggested fix, owner and confidence.</p></div>
+      <div class="fig"><div class="fig-num">75%</div><div class="fig-label">confidence bar</div><p>Below it, a person looks. The same threshold as the inbox tool.</p></div>
+      <div class="fig"><div class="fig-num">1</div><div class="fig-label">report a day</div><p>For Swati. A day with no comments still produces a one-line report, never silence.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Each stage feeds the next</span>The four stages</h2>
+    <div class="flow">
+      <div class="step"><h4>1 · Input</h4><div><span>Every comment left since the last run, from <code>timeline_card_comments</code>, with each card's week, title and type joined from <code>timeline_cards</code>. <b>For now</b>, someone with database access exports them to one file in a dated folder each day. <b>Later</b>, once Swati approves, a tool request lets Dara read them herself. Filing it grants nothing until a named person decides.</span></div></div>
+      <div class="step"><h4>2 · Fields</h4><div><span>One comment in, seven fields out: the card (copied, never guessed), the issue type, whether it blocks the student, a one-sentence summary, the single most useful next step, the owner, and a confidence score from 0 to 1.</span></div></div>
+      <div class="step"><h4>3 · Whole folder</h4><div><span>Every comment in the day's export is processed. One that fails is marked "failed", and the run carries on. Comments about the same problem on the same card become one line with a count, such as "2 students: no video, Week 3".</span></div></div>
+      <div class="step warn"><h4>4 · Quality bar</h4><div><span>A comment goes to <b>Needs a person</b> if it blocks a student (whatever the confidence), if confidence is under 75%, or if processing failed. Everything else is <b>Cleared</b> and listed for Swati to spot-check.</span></div></div>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Issue type</th><th>Likely owner</th></tr></thead>
+        <tbody>
+          <tr><td>Missing or broken video · broken link · content error · confusing instructions</td><td>Curriculum staff</td></tr>
+          <tr><td>Locked or can't open</td><td>Platform engineering</td></tr>
+          <tr><td>Question for an instructor</td><td>Instructor</td></tr>
+          <tr><td>No issue (praise, chat) · unclear</td><td>None, or a person checks if unclear</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">What Swati gets</span>The daily report</h2>
+    <ol class="reasons">
+      <li><div><b>One summary line.</b><p>How many comments were read, how many need a person, how many were cleared, and how many failed.</p></div></li>
+      <li><div><b>Needs a person, by week and card.</b><p>Why each one is there, what students said (with a count), the suggested fix and the owner.</p></div></li>
+      <li><div><b>Cleared, one line each.</b><p>So she can spot-check without acting.</p></div></li>
+      <li><div><b>A breakdown by issue type and by week.</b><p>To show where problems cluster.</p></div></li>
+      <li><div><b>Run details.</b><p>The date, the export file read, and how many comments failed.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="callout">
+    <h3>The boundary</h3>
+    <div class="vs">
+      <div><b>Dara does</b><span>Read the day's export, fill in the fields, group repeats, and write the report.</span></div>
+      <div><b>Dara never</b><span>Replies to a student, edits a card, or closes anything.</span></div>
+      <div><b>People</b><span>Decide what to fix, and fix it. Swati is the accountable human.</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Found while checking the plan against the code</span>Notes before it's built</h2>
+    <div class="checks">
+      <div class="check"><h4>Keep student names out of the export</h4><span class="chip notmet">privacy</span><p>Each comment is stored with the student's enrollment, and the portal shows authors' names when it lists comments. The review needs only the card and the text, so the daily export should leave out names and enrollment IDs. That matches Swati's "course content only" rule for the single tasks. <span class="cite">timelineCommentController.ts:32-41</span></p></div>
+      <div class="check"><h4>Other students can see the comments</h4><span class="chip unknown">not private</span><p>The portal lists every comment on a card to any student who opens it, newest first. A "no video" comment is visible to classmates, just never to staff. <span class="cite">timelineCommentController.ts:24-44</span></p></div>
+      <div class="check"><h4>No Dara tool reads comments</h4><span class="chip open">tool later</span><p>None of her six tools touches card comments. <code>respond_to_curriculum_dm</code> covers direct messages, not card comments. Until a read tool is approved (the L3 step), the daily file is the only input.</p></div>
+      <div class="check"><h4>The chat isn't the place to run it</h4><span class="chip open">limits</span><p>From the management chat, Dara has no tools, a 4,000-character message limit and a reply of about 350 words, and Ruth's login can't message her yet. A day's export would usually need to be run outside the chat, or split up. <span class="cite">agentManagerConversationService.ts:63-64, :503-512</span></p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Decided when the plan was written</span>Choices behind it</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Question</th><th>Choice</th></tr></thead>
+        <tbody>
+          <tr><td>What does this workflow review?</td><td>Week and card content, through what students report on the cards</td></tr>
+          <tr><td>Why comments?</td><td>They're shown to no one on staff today</td></tr>
+          <tr><td>What always goes to a person?</td><td>Anything that blocks a student</td></tr>
+          <tr><td>Who gets the report, and how often?</td><td>Swati, daily</td></tr>
+          <tr><td>How does Dara get the comments?</td><td>A daily export for now, and a read-tool request later</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="req">Nothing here is started by Dara</span>Next steps</h2>
+    <ol class="reasons">
+      <li><div><b>Swati reviews and approves the plan.</b><p>Including the issue types, the owners and the 75% bar. <b>Who:</b> Swati.</p></div></li>
+      <li><div><b>Agree the daily export.</b><p>Who exports new comments with card week, title and type, without names or enrollment IDs, and where the dated file goes. <b>Who:</b> Swati, with someone who has database access.</p></div></li>
+      <li><div><b>Run it by hand on one real day.</b><p>Start with the Week 3 "no video" comments as a known case it must catch. That's the L1 step.</p></div></li>
+      <li><div><b>Decide who has access to Dara.</b><p>The same open question as the three single tasks on page 8.</p></div></li>
+      <li><div><b>Later: request a read tool for comments.</b><p>Only after Swati approves the workflow. Filing it grants nothing until a named person decides.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="callout safe">
+    <h3>What this page does not do</h3>
+    <p>It describes a plan. No code was written, no comments were read or exported, no tool was requested, and nothing was sent. Dara is unchanged.</p>
+  </section>
+
+  <section class="block">
+    <details>
+      <summary>Sources for the card comments plan</summary>
+      <div>
+        <p class="small">The plan is <code>dara-card-workflow-plan.md</code> in the repo root, and a copy is in <code>claude-directory</code>. Platform claims were checked at <code>33fe450</code>.</p>
+        <ul class="src">
+          <li>backend/src/models/TimelineCardComment.ts:27-35 (id, card_id, enrollment_id, body, created_at)</li>
+          <li>backend/src/controllers/timelineCommentController.ts:24-44 (list: every comment on the card, authors' names resolved), :48-60 (create)</li>
+          <li>backend/src/routes/participantRoutes.ts:1325-1326 (the only two routes, both requireParticipant)</li>
+          <li>backend/src/services/agentManagerConversationService.ts:63-64, 503-512 (chat: no tools, history of 20)</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+</div>
+</div>
 </main>
 
 <script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy'), gapflag: document.getElementById('gapflag'), impact: document.getElementById('impact') };
+  var pages = { overview: document.getElementById('overview'), classes: document.getElementById('classes'), anatomy: document.getElementById('anatomy'), role: document.getElementById('role'), interview: document.getElementById('interview'), tasks: document.getElementById('tasks'), legacy: document.getElementById('legacy'), gapflag: document.getElementById('gapflag'), impact: document.getElementById('impact'), comments: document.getElementById('comments') };
 
   function pageFor(id) {
     if (pages[id]) return id;
@@ -1899,6 +2039,7 @@ grep -c -i twc backend/src/services/agentDomain/capabilities/curriculum.json   #
     if (pages.legacy.contains(el)) return 'legacy';
     if (pages.gapflag.contains(el)) return 'gapflag';
     if (pages.impact.contains(el)) return 'impact';
+    if (pages.comments.contains(el)) return 'comments';
     return null;
   }
 

@@ -3,3 +3,12 @@
 tmp/
 node_modules/
 __pycache__/
+
+ColaberryEnterprise_AI_LeadershipAccelerator/
+# macOS Finder files
+.DS_Store
+# Local copy of the plan file with email drafts
+is-this-command-fine-fuzzy-robin.md
+# Local copies of the curriculum build docs
+curriculum-build-docs-v1/
+curriculum-build-docs-v1.zip
