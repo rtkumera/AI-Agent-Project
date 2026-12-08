@@ -3,13 +3,13 @@
   "project": "Curriculum, Learning & Certification (Dara)",
   "totals": {
     "stories_total": 53,
-    "stories_verified": 7,
+    "stories_verified": 8,
     "stories_submitted": 1,
-    "stories_in_progress": 45,
+    "stories_in_progress": 44,
     "stories_not_started": 0,
     "criteria_total": 84,
     "criteria_passed": 25,
-    "points_awarded": 124
+    "points_awarded": 139
   },
   "stories": [
     {
@@ -565,17 +565,15 @@
       "notes": "R0 record written: rule (directors.ts:52-53), two thresholds (0 blueprints; avg quality >0 and <65, school-wide, unscored counts as 0), dedup on source_rec_key over four open statuses, human-only close. Six code-vs-story differences listed in section 6, incl. two on-switches (Dara row + WorkforceCurriculumDirector row) and avg exactly 0 producing no flag. Criterion met (record section 10): Swati stated the rule in her own words in an unprompted email (2026-12-07): what raises a flag, what stays silent (65 or more, exactly 0, already open, switch off), how the average is worked out (10 Composer checks, +10 per pass, -8 per hard fail, unscored = 0, school-wide), and that a person closes the task and an unfixed close returns next day. Her scoring account goes beyond the record and matches validationEngine.ts:74-108 @a284987c. She confirmed all four points of Ruth's summary. Her four requests for when a flag is raised are listed for Ali in section 10; two are new (flag any single blueprint below 65; list failed checks per blueprint). Open items 1-3 of section 8 still open.",
       "updated_at": "2026-12-07T00:00:00Z",
       "verification": {
-        "state": "in_progress",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 1,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
+        "verified_at": "2026-12-07T18:45:58.749Z",
+        "commit_sha": "27947e914adda7d1b7378fec199e86d0bd824a46",
+        "commit_url": "https://github.com/rtkumera/AI-Agent-Project/commit/27947e914adda7d1b7378fec199e86d0bd824a46",
         "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Swati can state, unprompted, what makes a day produce a flag and what makes it produce nothing."
-        ]
+        "points_awarded": 15,
+        "outstanding": []
       }
     },
     {
